@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CHEM01 Chapter 2 — Electrochemistry: oxidation–reduction, balancing redox equations, voltaic cells, standard cell potential, free energy and equilibrium, the Nernst equation, batteries, fuel cells, and corrosion.">
+<title>Chapter 2 · Electrochemistry: Redox, Cells, and Corrosion · CHEM01</title>
+<style>
+:root{
+  --blue:#040084; --blue-2:#0A1FA8; --blue-3:#1B3BC9; --blue-ink:#030066; --blue-soft:#E4E8FA; --blue-pale:#F1F3FC;
+  --orange:#FD6600; --orange-2:#FF8A3D; --orange-ink:#8C3600; --orange-soft:#FFEBDD; --orange-grad:linear-gradient(135deg,#FF8A3D,#FD6600);
+  --ok:#1f7a46; --ok-bg:#e2f4ea; --no:#b23140; --no-bg:#fde7e9;
+  --ink:#141a33; --ink-soft:#555b73; --line:#DDE1F0; --bg:#F7F8FD; --card:#fff;
+  --shadow:0 1px 2px rgba(4,0,132,.06),0 10px 30px rgba(4,0,132,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:70px;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+a{color:var(--blue-3);}
+.progress{position:fixed;z-index:100;top:0;left:0;width:0;height:4px;background:var(--orange-grad);box-shadow:0 0 10px rgba(253,102,0,.5);}
+header.hero{position:relative;overflow:hidden;color:#fff;padding:52px 34px 54px;border-radius:0 0 30px 30px;
+  background:radial-gradient(circle at 92% 6%,rgba(253,102,0,.55) 0,transparent 42%),radial-gradient(circle at 4% 96%,rgba(255,138,61,.28) 0,transparent 40%),linear-gradient(135deg,#030066 0%,#040084 48%,#1B3BC9 100%);}
+header.hero::after{content:"02";position:absolute;right:-10px;bottom:-70px;font-size:clamp(8rem,20vw,16rem);font-weight:900;line-height:1;letter-spacing:-.08em;color:rgba(255,255,255,.06);pointer-events:none;}
+.hero .inner{position:relative;max-width:1080px;margin:0 auto;}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem;font-weight:700;margin-bottom:14px;}
+.crumbs a{color:#FFD9BF;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;}
+.crumbs a:hover{background:rgba(255,255,255,.2);}
+.eyebrow{display:inline-block;color:#FFD9BF;font-weight:800;font-size:.74rem;letter-spacing:1.3px;text-transform:uppercase;}
+.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.08;margin:10px 0 10px;letter-spacing:-1px;font-weight:850;}
+.hero h1 em{font-style:normal;color:var(--orange-2);}
+.hero p{max-width:72ch;color:#DDE3FB;font-size:1.05rem;margin:0 0 18px;}
+.hchips{display:flex;flex-wrap:wrap;gap:9px;}
+.hchips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-size:.8rem;font-weight:700;}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(4,0,132,.97);border-bottom:2px solid var(--orange);box-shadow:0 8px 22px rgba(4,0,132,.2);}
+nav.top .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 12px;}
+nav.top .in::-webkit-scrollbar{display:none;}
+nav.top a{flex:0 0 auto;color:#DDE3FB;text-decoration:none;padding:14px 11px;font-size:.76rem;font-weight:700;border-bottom:3px solid transparent;white-space:nowrap;}
+nav.top a:hover,nav.top a.active{color:var(--orange-2);border-bottom-color:var(--orange);}
+nav.top a.home{color:#FFD9BF;border-right:1px solid rgba(255,255,255,.18);margin-right:4px;}
+main{max-width:1080px;margin:30px auto 80px;padding:0 20px;}
+section.ch{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:18px;box-shadow:var(--shadow);padding:clamp(22px,4vw,40px);margin:0 0 28px;}
+section.ch.accent{border-top-color:var(--orange);}
+h2{color:var(--blue);font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.15;margin:0 0 6px;letter-spacing:-.4px;display:flex;gap:12px;align-items:baseline;}
+h2 .num{font-size:.8em;color:var(--orange);font-weight:900;}
+h3{color:var(--blue-2);font-size:1.15rem;margin:26px 0 8px;}
+h4{color:var(--blue);margin:16px 0 6px;font-size:1rem;}
+p{margin:8px 0 12px;}
+.lead{font-size:1.05rem;color:#3a4160;}
+.goal{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px;}
+.goal span{background:var(--blue-soft);color:var(--blue-ink);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.panel{background:var(--blue-pale);border:1px solid #C9CFEC;border-radius:14px;padding:16px 18px;}
+.panel h4{margin-top:0;}
+.callout{margin:16px 0;padding:14px 18px;border-left:5px solid var(--orange);background:var(--orange-soft);border-radius:0 12px 12px 0;}
+.callout.blue{border-color:var(--blue-3);background:var(--blue-pale);}
+.callout .label{display:block;color:var(--blue);font-weight:900;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;}
+.callout.eng .label{color:var(--orange-ink);}
+.keyterm{font-weight:800;color:var(--blue-ink);}
+.eq{display:block;text-align:center;margin:12px auto;padding:12px 16px;background:var(--blue-pale);border:1px solid #C9CFEC;border-radius:12px;font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.12rem;color:var(--blue-ink);overflow-x:auto;}
+sub,sup{line-height:0;}
+code{padding:2px 6px;border-radius:5px;background:var(--blue-soft);color:var(--blue-ink);font:.88em Consolas,"Courier New",monospace;}
+figure{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;box-shadow:var(--shadow);}
+figure svg{width:100%;height:auto;display:block;}
+figcaption{font-size:.84rem;color:var(--ink-soft);margin-top:8px;line-height:1.5;}
+figcaption b{color:var(--blue);}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;}
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:12px 0;font-size:.9rem;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+th{background:var(--blue);color:#fff;padding:10px 12px;text-align:left;line-height:1.3;}
+td{padding:9px 12px;vertical-align:top;border-top:1px solid var(--line);border-right:1px solid var(--line);background:#fff;}
+td:last-child,th:last-child{border-right:0;}
+tbody tr:nth-child(even) td{background:#F6F7FD;}
+td.c,th.c{text-align:center;}
+tr.hl td{background:var(--orange-soft)!important;font-weight:700;}
+.we{margin:18px 0;border:1px solid #C9CFEC;border-radius:14px;overflow:hidden;background:#fff;}
+.we .head{background:var(--blue);color:#fff;padding:10px 16px;font-weight:800;font-size:.9rem;display:flex;gap:10px;align-items:center;}
+.we .head .tag{background:var(--orange);color:#fff;font-size:.66rem;letter-spacing:.1em;padding:3px 8px;border-radius:999px;}
+.we .body{padding:14px 18px;}
+.gresa{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0;}
+.gresa div{padding:8px 12px;border-bottom:1px solid var(--line);}
+.gresa div:nth-child(odd){background:var(--blue-soft);color:var(--blue-ink);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;}
+.gresa div:nth-last-child(-n+2){border-bottom:0;}
+.ans{background:var(--orange-soft);color:var(--orange-ink);font-weight:800;padding:2px 8px;border-radius:6px;}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0;}
+.steps li{counter-increment:s;position:relative;margin:8px 0;padding:10px 14px 10px 48px;border:1px solid var(--line);border-radius:10px;background:#fff;}
+.steps li::before{content:counter(s);position:absolute;left:11px;top:10px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:.8rem;}
+ul.checks{list-style:none;padding:0;margin:8px 0;}
+.checks li{position:relative;padding:5px 0 5px 28px;}
+.checks li::before{content:"✓";position:absolute;left:0;top:6px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:var(--blue);color:#FFD9BF;font-size:.68rem;font-weight:900;}
+details.check{margin:12px 0;border:1px solid #FFC69C;border-radius:12px;background:#FFF8F3;}
+details.check summary{cursor:pointer;padding:12px 16px 12px 50px;font-weight:800;color:var(--orange-ink);list-style:none;position:relative;}
+details.check summary::-webkit-details-marker{display:none;}
+details.check summary::before{content:"?";position:absolute;left:16px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:.8rem;}
+details.check[open] summary::before{content:"✓";background:var(--ok);}
+details.check .a{padding:0 16px 14px 50px;color:#3a4160;}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#fff;}
+.quiz .q p{margin:0 0 8px;font-weight:700;}
+.quiz label{display:block;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:.95rem;}
+.quiz label:hover{background:var(--blue-pale);}
+.quiz .q.right{border-color:#9fd4b6;background:#f3fbf6;}
+.quiz .q.wrong{border-color:#e6a9b1;background:#fff5f6;}
+.btn{display:inline-block;border:0;border-radius:11px;background:var(--orange-grad);color:#fff;font-weight:800;padding:11px 20px;cursor:pointer;font-size:.92rem;box-shadow:0 8px 22px rgba(253,102,0,.3);}
+.btn.ghost{background:var(--blue-soft);color:var(--blue-ink);box-shadow:none;}
+#score{font-weight:800;color:var(--blue);margin-left:12px;}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;}
+.sum .s{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:linear-gradient(160deg,#fff,#F6F7FD);border-top:4px solid var(--orange);}
+.sum .s b{display:block;color:var(--blue);margin-bottom:4px;}
+.sum .s p{margin:0;font-size:.88rem;}
+.chnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;}
+.chnav a{text-decoration:none;font-weight:800;padding:12px 18px;border-radius:12px;background:var(--blue-soft);color:var(--blue-ink);}
+.chnav a.next{background:var(--orange-grad);color:#fff;}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--ink-soft);font-size:.84rem;}
+.backtop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border:0;border-radius:50%;background:var(--orange);color:#fff;font-size:1.2rem;font-weight:900;box-shadow:0 10px 24px rgba(4,0,132,.25);cursor:pointer;opacity:0;transform:translateY(10px);transition:.25s;}
+.backtop.show{opacity:1;transform:none;}
+@media(max-width:820px){.twocol{grid-template-columns:1fr;} .gresa{grid-template-columns:1fr;} .gresa div:nth-child(odd){border-bottom:0;padding-bottom:2px;}}
+@media print{.progress,nav.top,.backtop,.btn{display:none!important;} body{background:#fff;font-size:11pt;} section.ch{box-shadow:none;break-inside:auto;} figure,.we,.panel,.callout{break-inside:avoid;} details.check .a{display:block;}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hero"><div class="inner">
+  <div class="crumbs"><a href="index.html">⌂ Course Home</a><a href="CHEM01_syllabus.html">📄 Syllabus</a><a href="chapter-01.html">← Chapter 1</a><span style="color:#DDE3FB">Chapter 2 of 8</span></div>
+  <span class="eyebrow">CHEM01 · Chemistry for Engineers · Unit 2 · Weeks 4–5</span>
+  <h1>Chapter 2 · Electrochemistry: <em>Redox, Cells, and Corrosion</em></h1>
+  <p>Every battery, fuel cell, electroplating bath, and rusting bridge runs on the same idea: electrons moving from one substance to another. This chapter teaches you to track those electrons, balance the reactions that move them, predict the voltage a cell will deliver, connect that voltage to energy and equilibrium, and finally use it all to understand — and stop — corrosion.</p>
+  <div class="hchips"><span>⚡ 9 lessons</span><span>🖼️ 12 figures</span><span>🧮 9 worked examples</span><span>✅ Self-checks + quiz</span><span>📚 Chang Ch. 19 · Silberberg Ch. 21</span></div>
+</div></header>
+
+<nav class="top" aria-label="Chapter sections"><div class="in">
+  <a href="index.html" class="home">⌂ Home</a>
+  <a href="#s1">2.1 Redox</a><a href="#s2">2.2 Balancing</a><a href="#s3">2.3 Voltaic Cells</a><a href="#s4">2.4 Standard EMF</a><a href="#s5">2.5 Free Energy</a><a href="#s6">2.6 Nernst</a><a href="#s7">2.7 Batteries &amp; Fuel Cells</a><a href="#s8">2.8 Electrolysis</a><a href="#s9">2.9 Corrosion</a><a href="#summary">Summary</a><a href="#quiz">Quiz</a>
+</div></nav>
+
+<main>
+<section class="ch accent" id="intro">
+  <h2><span class="num">§</span>Before You Start</h2>
+  <p class="lead">Chapter 1 gave you oxidation numbers and balanced equations. Chapter 2 puts them to work on reactions where electrons are the product you care about. By the end you should be able to:</p>
+  <div class="goal"><span>Identify oxidation, reduction, and the agents of each</span><span>Balance redox equations by the half-reaction method (acidic and basic)</span><span>Draw and label a voltaic cell; write its cell notation</span><span>Compute E°<sub>cell</sub> from standard reduction potentials</span><span>Predict spontaneity and relate E° to ΔG° and K</span><span>Apply the Nernst equation to nonstandard conditions</span><span>Explain how common batteries and fuel cells work</span><span>Use Faraday's law for electrolysis and plating</span><span>Explain corrosion mechanisms and prevention</span></div>
+  <div class="callout blue"><span class="label">How this chapter works</span>Each lesson opens with a guiding question, builds the idea with a figure, and closes with a GRESA worked example and a tap-to-reveal self-check. Orange <b>Engineering Connection</b> boxes point to real applications — most of them in corrosion, power, and manufacturing.</div>
+  <div class="callout eng"><span class="label">Aligned readings</span>Chang &amp; Goldsby, <em>Chemistry</em> (12th ed.) — Ch. 19, Electrochemistry. Silberberg, <em>Chemistry: The Molecular Nature of Matter and Change</em> — Ch. 21, Electrochemistry. Brown &amp; Holme, <em>Chemistry for Engineering Students</em> — Ch. 13, Electrochemistry.</div>
+</section>
+<!-- ============ 2.1 REDOX ============ -->
+<section class="ch" id="s1">
+  <h2><span class="num">2.1</span>Oxidation States and Redox Reactions</h2>
+  <p class="lead"><b>Guiding question:</b> How can you tell, from a chemical equation alone, that electrons have moved — and which way?</p>
+  <p>An <span class="keyterm">oxidation–reduction (redox) reaction</span> is any reaction in which oxidation numbers change. <span class="keyterm">Oxidation</span> is the loss of electrons (oxidation number goes up); <span class="keyterm">reduction</span> is the gain of electrons (oxidation number goes down). The two always occur together — electrons must come from somewhere and go somewhere — and the substance that is oxidized is called the <span class="keyterm">reducing agent</span>, while the substance that is reduced is the <span class="keyterm">oxidizing agent</span>.</p>
+
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="Zinc strip in copper sulfate solution: spontaneous electron transfer">
+      <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#FD6600"/></marker></defs>
+      <!-- beaker -->
+      <path d="M120 40 V250 Q120 270 140 270 H360 Q380 270 380 250 V40" fill="none" stroke="#555b73" stroke-width="3"/>
+      <rect x="123" y="110" width="254" height="158" rx="0" fill="#DCE7F6"/>
+      <text x="135" y="128" font-size="11" fill="#1B3BC9" font-weight="700">CuSO₄(aq)</text><text x="135" y="142" font-size="11" fill="#1B3BC9">blue solution</text>
+      <!-- zinc strip -->
+      <rect x="225" y="30" width="36" height="200" fill="#C9CFEC" stroke="#8A8FA8"/>
+      <text x="243" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#040084">Zn strip</text>
+      <!-- copper deposit -->
+      <g fill="#FD6600"><rect x="221" y="150" width="6" height="80"/><rect x="259" y="160" width="6" height="70"/><circle cx="235" cy="235" r="4"/><circle cx="252" cy="240" r="4"/></g>
+      <text x="300" y="250" font-size="11" fill="#8C3600">Cu(s) deposit</text>
+      <!-- ions -->
+      <g font-size="12" font-weight="700" fill="#1B3BC9"><text x="150" y="190">Cu²⁺</text><text x="320" y="180">Cu²⁺</text><text x="160" y="235">Zn²⁺</text><text x="330" y="215">Zn²⁺</text></g>
+      <!-- arrows -->
+      <g stroke="#FD6600" stroke-width="2.5" fill="none" marker-end="url(#a1)"><path d="M230 120 Q200 100 185 170"/><path d="M262 125 Q290 105 300 165"/></g>
+      <text x="200" y="95" font-size="11" fill="#8C3600" text-anchor="middle">2e⁻</text><text x="290" y="100" font-size="11" fill="#8C3600" text-anchor="middle">2e⁻</text>
+      <!-- right panel -->
+      <g transform="translate(430,40)">
+        <rect width="440" height="225" rx="14" fill="#F1F3FC" stroke="#C9CFEC"/>
+        <text x="220" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#040084">Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</text>
+        <g font-size="13">
+          <text x="20" y="66" font-weight="800" fill="#040084">Oxidation</text><text x="130" y="66">Zn → Zn²⁺ + 2e⁻</text><text x="330" y="66" fill="#555b73">0 → +2</text>
+          <text x="20" y="92" font-weight="800" fill="#8C3600">Reduction</text><text x="130" y="92">Cu²⁺ + 2e⁻ → Cu</text><text x="330" y="92" fill="#555b73">+2 → 0</text>
+          <line x1="20" y1="108" x2="420" y2="108" stroke="#C9CFEC"/>
+          <text x="20" y="134" font-weight="700">Reducing agent:</text><text x="160" y="134" fill="#040084" font-weight="800">Zn (it is oxidized; donates e⁻)</text>
+          <text x="20" y="160" font-weight="700">Oxidizing agent:</text><text x="160" y="160" fill="#8C3600" font-weight="800">Cu²⁺ (it is reduced; accepts e⁻)</text>
+          <text x="20" y="196" fill="#555b73" font-size="12">Observed: zinc dissolves, blue color fades, red-brown copper plates out,</text>
+          <text x="20" y="214" fill="#555b73" font-size="12">beaker warms. Electrons jump directly at the metal surface — no useful current.</text>
+        </g>
+      </g>
+      <text x="450" y="290" text-anchor="middle" font-size="12" fill="#8A8FA8">The same reaction, split into two compartments with a wire between them, is a voltaic cell (§2.3) — the energy comes out as electricity instead of heat.</text>
+    </svg>
+    <figcaption><b>Figure 2.1</b> A spontaneous redox reaction in a single beaker. Zinc gives electrons directly to copper ions; the energy is released as heat.</figcaption>
+  </figure>
+
+  <h3>Recognizing redox quickly</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Clue</th><th>Redox?</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>A free element appears on one side only (Fe, O<sub>2</sub>, H<sub>2</sub>, Cl<sub>2</sub>, Cu…)</td><td class="c"><b>Always</b></td><td>2 Al + 3 Cl<sub>2</sub> → 2 AlCl<sub>3</sub></td></tr>
+      <tr><td>Combustion, corrosion, metal extraction, battery discharge, electrolysis</td><td class="c"><b>Always</b></td><td>Fe<sub>2</sub>O<sub>3</sub> + 3 CO → 2 Fe + 3 CO<sub>2</sub></td></tr>
+      <tr><td>Only ions exchange partners; no oxidation number changes</td><td class="c">No</td><td>AgNO<sub>3</sub> + NaCl → AgCl + NaNO<sub>3</sub> (precipitation)</td></tr>
+      <tr><td>Acid–base neutralization</td><td class="c">No</td><td>HCl + NaOH → NaCl + H<sub>2</sub>O</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="we"><div class="head"><span class="tag">Worked Example 2.1</span> Identify the agents</div><div class="body">
+    <p>In the laboratory test for ethanol (the breathalyzer reaction), dichromate oxidizes iron(II): Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 6 Fe<sup>2+</sup> + 14 H<sup>+</sup> → 2 Cr<sup>3+</sup> + 6 Fe<sup>3+</sup> + 7 H<sub>2</sub>O. Identify what is oxidized, what is reduced, the oxidizing and reducing agents, and the number of electrons transferred.</p>
+    <div class="gresa">
+      <div>Given</div><div>The balanced equation above</div>
+      <div>Required</div><div>Oxidized / reduced species; agents; electrons transferred</div>
+      <div>Equation</div><div>Assign oxidation numbers (Chapter 1 rules); electrons lost = electrons gained</div>
+      <div>Solution</div><div>Cr in Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>: 2Cr + 7(−2) = −2 → Cr = +6. Cr<sup>3+</sup>: +3. So Cr goes +6 → +3 (<b>reduced</b>, gains 3 e⁻ each; 2 Cr → 6 e⁻).<br>Fe: +2 → +3 (<b>oxidized</b>, loses 1 e⁻ each; 6 Fe → 6 e⁻).<br>H and O do not change (+1, −2).</div>
+      <div>Answer</div><div><span class="ans">Fe²⁺ is oxidized (reducing agent); Cr₂O₇²⁻ is reduced (oxidizing agent); 6 e⁻ transferred</span></div>
+    </div>
+  </div></div>
+
+  <div class="callout eng"><span class="label">Engineering connection</span>"Oxidizing agent" on a drum label (sodium hypochlorite, hydrogen peroxide, nitric acid, chlorine) means the contents will <em>take</em> electrons from almost anything — metals, fabrics, organic waste, skin. That is why oxidizers are stored away from fuels and reducing agents, and why a strong oxidizer spilled on a steel floor plate causes rapid corrosion.</div>
+
+  <details class="check"><summary>Check yourself — In 2 Na + 2 H<sub>2</sub>O → 2 NaOH + H<sub>2</sub>, which element is reduced? Which substance is the oxidizing agent?</summary><div class="a">Hydrogen is reduced: it goes from +1 in H<sub>2</sub>O to 0 in H<sub>2</sub>. Water is therefore the oxidizing agent (it accepts the electrons); sodium (0 → +1) is oxidized and is the reducing agent. Oxygen stays at −2.</div></details>
+</section>
+
+<!-- ============ 2.2 BALANCING ============ -->
+<section class="ch" id="s2">
+  <h2><span class="num">2.2</span>Balancing Redox Equations: The Half-Reaction Method</h2>
+  <p class="lead"><b>Guiding question:</b> Why does inspection fail for reactions like MnO<sub>4</sub><sup>−</sup> + Fe<sup>2+</sup>, and what method always works?</p>
+  <p>Many redox reactions in solution involve H<sup>+</sup>, OH<sup>−</sup>, and H<sub>2</sub>O that are not written in the skeleton equation. The <span class="keyterm">half-reaction method</span> balances the oxidation and reduction halves separately — atoms first, then charge with electrons — and then combines them so that electrons cancel. It works because it enforces both conservation laws at once: atoms <em>and</em> charge.</p>
+
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="Half-reaction method flowchart">
+      <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1B3BC9"/></marker></defs>
+      <g font-size="12.5">
+        <rect x="20" y="20" width="200" height="54" rx="10" fill="#040084"/><text x="120" y="42" text-anchor="middle" fill="#fff" font-weight="800">1 · Split</text><text x="120" y="60" text-anchor="middle" fill="#FFD9BF" font-size="11">write two half-reactions</text>
+        <rect x="240" y="20" width="200" height="54" rx="10" fill="#1B3BC9"/><text x="340" y="42" text-anchor="middle" fill="#fff" font-weight="800">2 · Balance atoms ≠ O, H</text><text x="340" y="60" text-anchor="middle" fill="#DDE3FB" font-size="11">e.g., 2 Cr, 1 Mn</text>
+        <rect x="460" y="20" width="200" height="54" rx="10" fill="#1B3BC9"/><text x="560" y="42" text-anchor="middle" fill="#fff" font-weight="800">3 · Balance O with H₂O</text><text x="560" y="60" text-anchor="middle" fill="#DDE3FB" font-size="11">add H₂O to the O-poor side</text>
+        <rect x="680" y="20" width="200" height="54" rx="10" fill="#1B3BC9"/><text x="780" y="42" text-anchor="middle" fill="#fff" font-weight="800">4 · Balance H with H⁺</text><text x="780" y="60" text-anchor="middle" fill="#DDE3FB" font-size="11">add H⁺ to the H-poor side</text>
+        <g stroke="#1B3BC9" stroke-width="2" fill="none" marker-end="url(#a2)"><line x1="222" y1="47" x2="234" y2="47"/><line x1="442" y1="47" x2="454" y2="47"/><line x1="662" y1="47" x2="674" y2="47"/><path d="M780 76 V110 H560 V120"/></g>
+        <rect x="460" y="122" width="200" height="54" rx="10" fill="#FD6600"/><text x="560" y="144" text-anchor="middle" fill="#fff" font-weight="800">5 · Balance charge with e⁻</text><text x="560" y="162" text-anchor="middle" fill="#fff3ea" font-size="11">add e⁻ to the more positive side</text>
+        <rect x="240" y="122" width="200" height="54" rx="10" fill="#FD6600"/><text x="340" y="144" text-anchor="middle" fill="#fff" font-weight="800">6 · Equalize electrons</text><text x="340" y="162" text-anchor="middle" fill="#fff3ea" font-size="11">multiply halves by integers</text>
+        <rect x="20" y="122" width="200" height="54" rx="10" fill="#FD6600"/><text x="120" y="144" text-anchor="middle" fill="#fff" font-weight="800">7 · Add &amp; cancel</text><text x="120" y="162" text-anchor="middle" fill="#fff3ea" font-size="11">e⁻, H₂O, H⁺ on both sides</text>
+        <g stroke="#FD6600" stroke-width="2" fill="none"><line x1="458" y1="149" x2="446" y2="149"/><line x1="238" y1="149" x2="226" y2="149"/></g>
+        <rect x="20" y="210" width="420" height="100" rx="12" fill="#F1F3FC" stroke="#C9CFEC"/>
+        <text x="230" y="236" text-anchor="middle" font-weight="800" fill="#040084">Basic solution? Add one more step</text>
+        <text x="230" y="258" text-anchor="middle" fill="#555b73" font-size="11.5">Balance as if acidic, then add OH⁻ to BOTH sides equal to the H⁺ present;</text>
+        <text x="230" y="276" text-anchor="middle" fill="#555b73" font-size="11.5">H⁺ + OH⁻ → H₂O on one side; cancel the H₂O that appear on both sides.</text>
+        <text x="230" y="298" text-anchor="middle" fill="#8C3600" font-size="11.5" font-weight="700">Final check: atoms balanced AND total charge balanced on each side.</text>
+        <rect x="460" y="210" width="420" height="100" rx="12" fill="#FFEBDD" stroke="#FFC69C"/>
+        <text x="670" y="236" text-anchor="middle" font-weight="800" fill="#8C3600">Why inspection fails</text>
+        <text x="670" y="258" text-anchor="middle" fill="#555b73" font-size="11.5">MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺ has no O or H on the right —</text>
+        <text x="670" y="276" text-anchor="middle" fill="#555b73" font-size="11.5">the missing H₂O and H⁺ come from the solvent and acid, and the</text>
+        <text x="670" y="294" text-anchor="middle" fill="#555b73" font-size="11.5">ratio of Fe to Mn is set by electrons (5 : 1), not by atoms.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 2.2</b> The half-reaction method. Steps 1–4 balance atoms, step 5 balances charge, steps 6–7 reunite the halves. Basic solutions need one extra conversion.</figcaption>
+  </figure>
+
+  <div class="we"><div class="head"><span class="tag">Worked Example 2.2</span> Acidic solution — permanganate titration of iron</div><div class="body">
+    <p>Balance MnO<sub>4</sub><sup>−</sup> + Fe<sup>2+</sup> → Mn<sup>2+</sup> + Fe<sup>3+</sup> in acidic solution. (This is how the iron content of ore and of boiler-water samples is measured.)</p>
+    <div class="gresa">
+      <div>Step 1</div><div>Reduction: MnO<sub>4</sub><sup>−</sup> → Mn<sup>2+</sup> &nbsp; Oxidation: Fe<sup>2+</sup> → Fe<sup>3+</sup></div>
+      <div>Steps 2–4</div><div>Mn balanced. O: add 4 H<sub>2</sub>O right → MnO<sub>4</sub><sup>−</sup> → Mn<sup>2+</sup> + 4 H<sub>2</sub>O. H: add 8 H<sup>+</sup> left → MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> → Mn<sup>2+</sup> + 4 H<sub>2</sub>O.</div>
+      <div>Step 5</div><div>Left charge: −1 + 8 = +7. Right: +2. Add 5 e⁻ to the left: MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 e⁻ → Mn<sup>2+</sup> + 4 H<sub>2</sub>O.<br>Oxidation: Fe<sup>2+</sup> → Fe<sup>3+</sup> + e⁻.</div>
+      <div>Step 6</div><div>Multiply the Fe half by 5 so 5 e⁻ cancel.</div>
+      <div>Step 7</div><div>MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 Fe<sup>2+</sup> → Mn<sup>2+</sup> + 5 Fe<sup>3+</sup> + 4 H<sub>2</sub>O. Check: Mn 1=1, O 4=4, H 8=8, Fe 5=5; charge: −1 + 8 + 10 = +17; +2 + 15 = +17 ✓</div>
+      <div>Answer</div><div><span class="ans">MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O</span></div>
+    </div>
+  </div></div>
+
+  <div class="we"><div class="head"><span class="tag">Worked Example 2.3</span> Basic solution — permanganate and iodide</div><div class="body">
+    <p>Balance MnO<sub>4</sub><sup>−</sup> + I<sup>−</sup> → MnO<sub>2</sub> + I<sub>2</sub> in basic solution.</p>
+    <div class="gresa">
+      <div>As if acidic</div><div>Reduction: MnO<sub>4</sub><sup>−</sup> + 4 H<sup>+</sup> + 3 e⁻ → MnO<sub>2</sub> + 2 H<sub>2</sub>O (O: 2 H<sub>2</sub>O right; H: 4 H<sup>+</sup> left; charge −1 + 4 = +3 → 3 e⁻).<br>Oxidation: 2 I<sup>−</sup> → I<sub>2</sub> + 2 e⁻.</div>
+      <div>Equalize</div><div>×2 and ×3 → 6 e⁻: 2 MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 6 I<sup>−</sup> → 2 MnO<sub>2</sub> + 4 H<sub>2</sub>O + 3 I<sub>2</sub></div>
+      <div>Make basic</div><div>Add 8 OH<sup>−</sup> to both sides; left: 8 H<sup>+</sup> + 8 OH<sup>−</sup> = 8 H<sub>2</sub>O. Cancel 4 H<sub>2</sub>O from each side.</div>
+      <div>Answer</div><div><span class="ans">2 MnO₄⁻ + 4 H₂O + 6 I⁻ → 2 MnO₂ + 3 I₂ + 8 OH⁻</span> &nbsp; Check charge: −2 − 6 = −8; −8 ✓</div>
+    </div>
+  </div></div>
+
+  <details class="check"><summary>Check yourself — Balance Cu + NO<sub>3</sub><sup>−</sup> → Cu<sup>2+</sup> + NO<sub>2</sub> in acidic solution (the reaction that etches copper with nitric acid).</summary><div class="a">Reduction: NO<sub>3</sub><sup>−</sup> + 2 H<sup>+</sup> + e⁻ → NO<sub>2</sub> + H<sub>2</sub>O. Oxidation: Cu → Cu<sup>2+</sup> + 2 e⁻. Multiply the reduction by 2 and add: <b>Cu + 2 NO<sub>3</sub><sup>−</sup> + 4 H<sup>+</sup> → Cu<sup>2+</sup> + 2 NO<sub>2</sub> + 2 H<sub>2</sub>O</b>. Charge: −2 + 4 = +2 on both sides ✓. The brown gas you see is NO<sub>2</sub>.</div></details>
+</section>
+
+<!-- ============ 2.3 VOLTAIC CELLS ============ -->
+<section class="ch" id="s3">
+  <h2><span class="num">2.3</span>Voltaic (Galvanic) Cells</h2>
+  <p class="lead"><b>Guiding question:</b> How do you turn the heat of Figure 2.1 into a current you can use?</p>
+  <p>A <span class="keyterm">voltaic cell</span> separates the oxidation and reduction half-reactions into two compartments (<span class="keyterm">half-cells</span>) connected by an external wire and an internal <span class="keyterm">salt bridge</span>. Electrons are forced to travel through the wire to get from the reducing agent to the oxidizing agent — and a flowing electron current is electricity.</p>
+
+  <figure>
+    <svg viewBox="0 0 900 400" role="img" aria-label="Zinc–copper voltaic cell with salt bridge">
+      <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#FD6600"/></marker><marker id="a4" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1B3BC9"/></marker></defs>
+      <!-- beakers -->
+      <path d="M90 150 V330 Q90 345 105 345 H315 Q330 345 330 330 V150" fill="none" stroke="#555b73" stroke-width="3"/>
+      <rect x="93" y="200" width="234" height="143" fill="#EEF0F8"/>
+      <path d="M570 150 V330 Q570 345 585 345 H795 Q810 345 810 330 V150" fill="none" stroke="#555b73" stroke-width="3"/>
+      <rect x="573" y="200" width="234" height="143" fill="#DCE7F6"/>
+      <!-- electrodes -->
+      <rect x="180" y="110" width="30" height="210" fill="#C9CFEC" stroke="#8A8FA8"/><text x="195" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#040084">Zn</text>
+      <rect x="690" y="110" width="30" height="210" fill="#FD6600" stroke="#8C3600"/><text x="705" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#8C3600">Cu</text>
+      <!-- wire + voltmeter -->
+      <path d="M195 110 V50 H400" fill="none" stroke="#141a33" stroke-width="3"/><path d="M500 50 H705 V110" fill="none" stroke="#141a33" stroke-width="3"/>
+      <circle cx="450" cy="50" r="32" fill="#fff" stroke="#141a33" stroke-width="3"/><text x="450" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#040084">V</text><text x="450" y="62" text-anchor="middle" font-size="11" fill="#8C3600" font-weight="800">1.10 V</text>
+      <g stroke="#FD6600" stroke-width="3" fill="none" marker-end="url(#a3)"><path d="M250 36 H380"/><path d="M520 36 H650"/></g>
+      <text x="315" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#8C3600">e⁻ flow</text><text x="585" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#8C3600">e⁻ flow</text>
+      <!-- salt bridge -->
+      <path d="M260 215 V160 Q260 140 280 140 H620 Q640 140 640 160 V215" fill="none" stroke="#8A8FA8" stroke-width="22" stroke-linecap="butt"/>
+      <path d="M260 215 V160 Q260 140 280 140 H620 Q640 140 640 160 V215" fill="none" stroke="#F1F3FC" stroke-width="16"/>
+      <text x="450" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#040084">Salt bridge (KNO₃ in gel)</text>
+      <g stroke="#1B3BC9" stroke-width="2" fill="none" marker-end="url(#a4)"><path d="M300 150 H600"/><path d="M600 162 H300"/></g>
+      <text x="450" y="147" text-anchor="middle" font-size="10" fill="#1B3BC9">K⁺ → toward cathode</text><text x="450" y="175" text-anchor="middle" font-size="10" fill="#1B3BC9">← NO₃⁻ toward anode</text>
+      <!-- labels in solutions -->
+      <g font-size="12" fill="#040084" font-weight="700"><text x="120" y="240">Zn²⁺</text><text x="280" y="260">Zn²⁺</text><text x="130" y="300">SO₄²⁻</text></g>
+      <g font-size="12" fill="#1B3BC9" font-weight="700"><text x="600" y="240">Cu²⁺</text><text x="760" y="260">Cu²⁺</text><text x="745" y="320">SO₄²⁻</text></g>
+      <g stroke="#FD6600" stroke-width="2" fill="none" marker-end="url(#a3)"><path d="M212 250 L245 250"/><path d="M688 250 L655 250"/></g>
+      <text x="240" y="290" text-anchor="middle" font-size="11" fill="#8C3600">Zn dissolves</text><text x="660" y="290" text-anchor="middle" font-size="11" fill="#8C3600">Cu plates on</text>
+      <!-- bottom labels -->
+      <g font-size="13" text-anchor="middle">
+        <text x="210" y="368" font-weight="800" fill="#040084">ANODE (−) · oxidation</text><text x="210" y="384" font-size="11" fill="#555b73">Zn → Zn²⁺ + 2e⁻ · 1 M ZnSO₄</text>
+        <text x="690" y="368" font-weight="800" fill="#8C3600">CATHODE (+) · reduction</text><text x="690" y="384" font-size="11" fill="#555b73">Cu²⁺ + 2e⁻ → Cu · 1 M CuSO₄</text>
+      </g>
+      <rect x="360" y="215" width="180" height="110" rx="10" fill="#F1F3FC" stroke="#C9CFEC"/>
+      <text x="450" y="240" text-anchor="middle" font-size="12" font-weight="800" fill="#040084">Cell notation</text>
+      <text x="450" y="262" text-anchor="middle" font-size="12">Zn(s) | Zn²⁺(1 M) ‖ Cu²⁺(1 M) | Cu(s)</text>
+      <text x="450" y="284" text-anchor="middle" font-size="10.5" fill="#555b73">anode on left · | phase boundary</text>
+      <text x="450" y="300" text-anchor="middle" font-size="10.5" fill="#555b73">‖ salt bridge · cathode on right</text>
+      <text x="450" y="316" text-anchor="middle" font-size="10.5" fill="#8C3600" font-weight="700">An Ox / Red Cat</text>
+    </svg>
+    <figcaption><b>Figure 2.3</b> The Daniell (Zn–Cu) cell. Electrons leave the anode through the wire; ions move through the salt bridge to keep each half-cell electrically neutral. Without the bridge, charge builds up and current stops within a fraction of a second.</figcaption>
+  </figure>
+
+  <div class="twocol">
+    <div class="panel"><h4>Anode</h4><ul class="checks"><li>Site of <b>oxidation</b> ("An Ox").</li><li>Electrons <b>leave</b> the cell here; labelled <b>negative</b> in a voltaic cell.</li><li>A metal anode loses mass as it becomes ions.</li><li>Anions from the salt bridge migrate toward it.</li></ul></div>
+    <div class="panel"><h4>Cathode</h4><ul class="checks"><li>Site of <b>reduction</b> ("Red Cat").</li><li>Electrons <b>enter</b> the cell here; labelled <b>positive</b>.</li><li>A metal cathode gains mass as ions plate out.</li><li>Cations from the salt bridge migrate toward it.</li></ul></div>
+  </div>
+  <p>The voltmeter reading is the <span class="keyterm">cell potential, E<sub>cell</sub></span> (electromotive force, EMF), measured in volts (1 V = 1 J/C). It is the "electrical pressure" driving electrons from anode to cathode and depends on <em>what</em> the half-cells are, their concentrations, and temperature — but <b>not</b> on the size of the electrodes. Size affects how much total charge the cell can deliver (its capacity), not its voltage.</p>
+  <div class="callout blue"><span class="label">Inert electrodes</span>When a half-reaction has no solid metal (e.g., Fe<sup>3+</sup>/Fe<sup>2+</sup>, or H<sup>+</sup>/H<sub>2</sub>), a platinum or graphite electrode provides the surface for electron transfer and appears in the notation: Pt(s) | H<sub>2</sub>(g) | H<sup>+</sup>(aq) ‖ …</div>
+
+  <div class="callout eng"><span class="label">Engineering connection</span>A buried steel pipe and a copper grounding rod connected by the plant's electrical ground form an unintended voltaic cell with wet soil as the "salt bridge." Steel is the anode and dissolves. Electrical engineers specify dielectric unions and isolation flanges for exactly this reason.</div>
+
+  <details class="check"><summary>Check yourself — A cell is built from Ni | Ni<sup>2+</sup> and Ag | Ag<sup>+</sup>. Silver plates out when the cell runs. Write the cell notation and state which electrode gains mass.</summary><div class="a">Silver plating out means Ag<sup>+</sup> is reduced, so Ag is the cathode and Ni is the anode: <b>Ni(s) | Ni<sup>2+</sup>(aq) ‖ Ag<sup>+</sup>(aq) | Ag(s)</b>. The silver cathode gains mass; the nickel anode loses mass. Overall: Ni + 2 Ag<sup>+</sup> → Ni<sup>2+</sup> + 2 Ag.</div></details>
+</section>
+<!-- ============ 2.4 STANDARD EMF ============ -->
+<section class="ch" id="s4">
+  <h2><span class="num">2.4</span>Standard Cell Potential and Reduction Potentials</h2>
+  <p class="lead"><b>Guiding question:</b> How can one table predict the voltage of any cell you could build?</p>
+  <p>A half-cell has no measurable voltage on its own — only differences can be measured. Chemists therefore chose a reference: the <span class="keyterm">standard hydrogen electrode (SHE)</span>, 2 H<sup>+</sup>(1 M) + 2 e⁻ → H<sub>2</sub>(1 atm) on platinum, is <em>defined</em> as 0.00 V. Every other half-reaction, written as a reduction under <span class="keyterm">standard conditions</span> (1 M, 1 atm, 25 °C), is measured against it to give its <span class="keyterm">standard reduction potential, E°</span>.</p>
+  <span class="eq">E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub> &nbsp;&nbsp;(both taken from the table as <em>reduction</em> potentials)</span>
+  <p>A positive E°<sub>cell</sub> means the reaction as written is spontaneous. The more positive a half-reaction's E°, the stronger its oxidized form is as an <em>oxidizing agent</em>; the more negative, the stronger its reduced form is as a <em>reducing agent</em>.</p>
+
+  <figure>
+    <svg viewBox="0 0 900 420" role="img" aria-label="Ladder of selected standard reduction potentials">
+      <defs><marker id="a5" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#FD6600"/></marker><marker id="a6" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1B3BC9"/></marker></defs>
+      <line x1="450" y1="20" x2="450" y2="400" stroke="#C9CFEC" stroke-width="3"/>
+      <g font-size="12">
+        <!-- rungs: y from top (positive) to bottom (negative) -->
+        <g transform="translate(0,30)"><line x1="430" y1="0" x2="470" y2="0" stroke="#FD6600" stroke-width="3"/><text x="420" y="4" text-anchor="end">F₂ + 2e⁻ → 2F⁻</text><text x="480" y="4" font-weight="800" fill="#8C3600">+2.87 V</text></g>
+        <g transform="translate(0,62)"><line x1="430" y1="0" x2="470" y2="0" stroke="#FD6600" stroke-width="3"/><text x="420" y="4" text-anchor="end">MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</text><text x="480" y="4" font-weight="800" fill="#8C3600">+1.51 V</text></g>
+        <g transform="translate(0,90)"><line x1="430" y1="0" x2="470" y2="0" stroke="#FD6600" stroke-width="3"/><text x="420" y="4" text-anchor="end">Cl₂ + 2e⁻ → 2Cl⁻</text><text x="480" y="4" font-weight="800" fill="#8C3600">+1.36 V</text></g>
+        <g transform="translate(0,118)"><line x1="430" y1="0" x2="470" y2="0" stroke="#FD6600" stroke-width="3"/><text x="420" y="4" text-anchor="end">O₂ + 4H⁺ + 4e⁻ → 2H₂O</text><text x="480" y="4" font-weight="800" fill="#8C3600">+1.23 V</text></g>
+        <g transform="translate(0,146)"><line x1="430" y1="0" x2="470" y2="0" stroke="#FD6600" stroke-width="3"/><text x="420" y="4" text-anchor="end">Ag⁺ + e⁻ → Ag</text><text x="480" y="4" font-weight="800" fill="#8C3600">+0.80 V</text></g>
+        <g transform="translate(0,168)"><line x1="430" y1="0" x2="470" y2="0" stroke="#FD6600" stroke-width="3"/><text x="420" y="4" text-anchor="end">Fe³⁺ + e⁻ → Fe²⁺</text><text x="480" y="4" font-weight="800" fill="#8C3600">+0.77 V</text></g>
+        <g transform="translate(0,190)"><line x1="430" y1="0" x2="470" y2="0" stroke="#FD6600" stroke-width="3"/><text x="420" y="4" text-anchor="end">O₂ + 2H₂O + 4e⁻ → 4OH⁻</text><text x="480" y="4" font-weight="800" fill="#8C3600">+0.40 V</text></g>
+        <g transform="translate(0,212)"><line x1="430" y1="0" x2="470" y2="0" stroke="#FD6600" stroke-width="3"/><text x="420" y="4" text-anchor="end">Cu²⁺ + 2e⁻ → Cu</text><text x="480" y="4" font-weight="800" fill="#8C3600">+0.34 V</text></g>
+        <g transform="translate(0,240)"><line x1="420" y1="0" x2="480" y2="0" stroke="#040084" stroke-width="4"/><text x="410" y="4" text-anchor="end" font-weight="800" fill="#040084">2H⁺ + 2e⁻ → H₂ (SHE)</text><text x="490" y="4" font-weight="800" fill="#040084">0.00 V (defined)</text></g>
+        <g transform="translate(0,266)"><line x1="430" y1="0" x2="470" y2="0" stroke="#1B3BC9" stroke-width="3"/><text x="420" y="4" text-anchor="end">Pb²⁺ + 2e⁻ → Pb</text><text x="480" y="4" font-weight="800" fill="#1B3BC9">−0.13 V</text></g>
+        <g transform="translate(0,286)"><line x1="430" y1="0" x2="470" y2="0" stroke="#1B3BC9" stroke-width="3"/><text x="420" y="4" text-anchor="end">Ni²⁺ + 2e⁻ → Ni</text><text x="480" y="4" font-weight="800" fill="#1B3BC9">−0.25 V</text></g>
+        <g transform="translate(0,306)"><line x1="430" y1="0" x2="470" y2="0" stroke="#1B3BC9" stroke-width="3"/><text x="420" y="4" text-anchor="end">Fe²⁺ + 2e⁻ → Fe</text><text x="480" y="4" font-weight="800" fill="#1B3BC9">−0.44 V</text></g>
+        <g transform="translate(0,328)"><line x1="430" y1="0" x2="470" y2="0" stroke="#1B3BC9" stroke-width="3"/><text x="420" y="4" text-anchor="end">Zn²⁺ + 2e⁻ → Zn</text><text x="480" y="4" font-weight="800" fill="#1B3BC9">−0.76 V</text></g>
+        <g transform="translate(0,352)"><line x1="430" y1="0" x2="470" y2="0" stroke="#1B3BC9" stroke-width="3"/><text x="420" y="4" text-anchor="end">Al³⁺ + 3e⁻ → Al</text><text x="480" y="4" font-weight="800" fill="#1B3BC9">−1.66 V</text></g>
+        <g transform="translate(0,374)"><line x1="430" y1="0" x2="470" y2="0" stroke="#1B3BC9" stroke-width="3"/><text x="420" y="4" text-anchor="end">Mg²⁺ + 2e⁻ → Mg</text><text x="480" y="4" font-weight="800" fill="#1B3BC9">−2.37 V</text></g>
+        <g transform="translate(0,396)"><line x1="430" y1="0" x2="470" y2="0" stroke="#1B3BC9" stroke-width="3"/><text x="420" y="4" text-anchor="end">Li⁺ + e⁻ → Li</text><text x="480" y="4" font-weight="800" fill="#1B3BC9">−3.04 V</text></g>
+      </g>
+      <g font-size="12" font-weight="800">
+        <text x="60" y="40" fill="#8C3600">↑ Stronger oxidizing agents</text><text x="60" y="58" fill="#555b73" font-size="11" font-weight="400">(accept e⁻ readily)</text>
+        <text x="60" y="395" fill="#1B3BC9">↓ Stronger reducing agents</text><text x="60" y="412" fill="#555b73" font-size="11" font-weight="400">(donate e⁻ readily)</text>
+      </g>
+      <g transform="translate(640,250)">
+        <rect width="250" height="150" rx="12" fill="#F1F3FC" stroke="#C9CFEC"/>
+        <text x="125" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#040084">Reading the ladder</text>
+        <text x="12" y="52" font-size="11.5" fill="#141a33">• Cathode = the <tspan font-weight="800">higher</tspan> rung (reduction)</text>
+        <text x="12" y="72" font-size="11.5" fill="#141a33">• Anode = the <tspan font-weight="800">lower</tspan> rung (runs backward)</text>
+        <text x="12" y="92" font-size="11.5" fill="#141a33">• E°cell = distance between rungs</text>
+        <text x="12" y="112" font-size="11.5" fill="#141a33">• Any species on the left oxidizes</text>
+        <text x="12" y="128" font-size="11.5" fill="#141a33">  any species on the right <tspan font-weight="800">below</tspan> it</text>
+        <text x="12" y="144" font-size="11" fill="#8C3600" font-weight="700">Zn–Cu: 0.34 − (−0.76) = 1.10 V</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 2.4</b> Selected standard reduction potentials at 25 °C. Values near the top (strong oxidizers: F<sub>2</sub>, MnO<sub>4</sub><sup>−</sup>, O<sub>2</sub>) pull electrons from values near the bottom (strong reducers: Li, Mg, Al, Zn).</figcaption>
+  </figure>
+
+  <div class="callout blue"><span class="label">Two rules that prevent most errors</span>(1) <b>Never multiply E° by a coefficient.</b> Potential is an intensive property; doubling the amount of reaction doubles the energy, not the voltage. (2) <b>Do not flip signs when you subtract.</b> Use E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub> with both values exactly as tabulated.</div>
+
+  <div class="we"><div class="head"><span class="tag">Worked Example 2.4</span> E°<sub>cell</sub> and cell notation</div><div class="body">
+    <p>A cell is made from Al | Al<sup>3+</sup>(1 M) and Ag | Ag<sup>+</sup>(1 M). Determine the cathode and anode, the balanced overall reaction, E°<sub>cell</sub>, and the cell notation.</p>
+    <div class="gresa">
+      <div>Given</div><div>E°(Ag<sup>+</sup>/Ag) = +0.80 V; E°(Al<sup>3+</sup>/Al) = −1.66 V</div>
+      <div>Required</div><div>Cathode, anode, overall equation, E°<sub>cell</sub>, notation</div>
+      <div>Equation</div><div>E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub>; higher E° is reduced</div>
+      <div>Solution</div><div>Ag<sup>+</sup>/Ag is higher → cathode: Ag<sup>+</sup> + e⁻ → Ag (×3). Al is anode: Al → Al<sup>3+</sup> + 3 e⁻.<br>Overall: Al + 3 Ag<sup>+</sup> → Al<sup>3+</sup> + 3 Ag.<br>E°<sub>cell</sub> = 0.80 − (−1.66) = 2.46 V (the ×3 does <em>not</em> change this).</div>
+      <div>Answer</div><div><span class="ans">E°<sub>cell</sub> = +2.46 V; Al(s) | Al³⁺(1 M) ‖ Ag⁺(1 M) | Ag(s)</span></div>
+    </div>
+  </div></div>
+
+  <div class="we"><div class="head"><span class="tag">Worked Example 2.5</span> Predicting whether a reaction happens</div><div class="body">
+    <p>(a) Will copper metal dissolve in 1 M HCl? (b) Will copper dissolve in 1 M nitric acid, where the oxidizer is NO<sub>3</sub><sup>−</sup> (NO<sub>3</sub><sup>−</sup> + 4 H<sup>+</sup> + 3 e⁻ → NO + 2 H<sub>2</sub>O, E° = +0.96 V)? (c) Will zinc dissolve in 1 M HCl?</p>
+    <div class="gresa">
+      <div>Solution</div><div>(a) Proposed: Cu + 2 H<sup>+</sup> → Cu<sup>2+</sup> + H<sub>2</sub>. Cathode H<sup>+</sup>/H<sub>2</sub> (0.00), anode Cu<sup>2+</sup>/Cu (+0.34): E° = 0.00 − 0.34 = <b>−0.34 V → not spontaneous</b>. Copper does not dissolve in non-oxidizing acids.<br>(b) Cathode NO<sub>3</sub><sup>−</sup>/NO (+0.96), anode Cu (+0.34): E° = 0.96 − 0.34 = <b>+0.62 V → spontaneous</b>. Nitric acid dissolves copper (releasing brown NO<sub>2</sub>/NO).<br>(c) Cathode H<sup>+</sup> (0.00), anode Zn (−0.76): E° = 0.00 − (−0.76) = <b>+0.76 V → spontaneous</b>.</div>
+      <div>Answer</div><div><span class="ans">(a) No (b) Yes (c) Yes</span> — any metal below H<sub>2</sub> on the ladder dissolves in acid with H<sub>2</sub> evolution; metals above it need an oxidizing acid.</div>
+    </div>
+  </div></div>
+
+  <div class="callout eng"><span class="label">Engineering connection</span>The ladder is a first-pass <em>galvanic series</em>. Bolt a zinc part to a copper part in a wet environment and the 1.10 V between them drives the zinc to dissolve. The practical galvanic series for seawater (Chapter 2.9) reorders a few metals because of surface films, but the principle — the lower metal corrodes — is the same.</div>
+
+  <details class="check"><summary>Check yourself — Rank Cl<sub>2</sub>, Cu<sup>2+</sup>, and Fe<sup>3+</sup> as oxidizing agents, and Mg, Zn, and Ni as reducing agents, strongest first.</summary><div class="a">Oxidizing agents (higher E° = stronger): <b>Cl<sub>2</sub> (+1.36) &gt; Fe<sup>3+</sup> (+0.77) &gt; Cu<sup>2+</sup> (+0.34)</b>. Reducing agents (lower E° = stronger): <b>Mg (−2.37) &gt; Zn (−0.76) &gt; Ni (−0.25)</b>.</div></details>
+</section>
+
+<!-- ============ 2.5 FREE ENERGY ============ -->
+<section class="ch" id="s5">
+  <h2><span class="num">2.5</span>Free Energy, Equilibrium, and Cell Potential</h2>
+  <p class="lead"><b>Guiding question:</b> A 1.10-V cell and a 2.46-V cell — which releases more energy, and by how much?</p>
+  <p>Voltage is energy per unit charge (1 V = 1 J/C). The total charge passed when <em>n</em> moles of electrons flow is <em>nF</em>, where <span class="keyterm">Faraday's constant, F</span> = 96 485 C per mole of electrons. The maximum electrical work the cell can do equals the decrease in <span class="keyterm">Gibbs free energy, ΔG</span>:</p>
+  <span class="eq">ΔG° = −nFE°<sub>cell</sub> &nbsp;&nbsp;&nbsp;&nbsp; and at equilibrium E = 0, so &nbsp;&nbsp; ΔG° = −RT ln K &nbsp;⇒&nbsp; E°<sub>cell</sub> = (RT/nF) ln K = (0.0592 V / n) log K at 25 °C</span>
+
+  <figure>
+    <svg viewBox="0 0 900 260" role="img" aria-label="Triangle relating cell potential, free energy, and equilibrium constant">
+      <polygon points="450,40 150,220 750,220" fill="#F1F3FC" stroke="#C9CFEC" stroke-width="2"/>
+      <g text-anchor="middle">
+        <rect x="380" y="18" width="140" height="44" rx="10" fill="#040084"/><text x="450" y="46" font-size="16" font-weight="800" fill="#fff">E°cell</text>
+        <rect x="80" y="198" width="140" height="44" rx="10" fill="#FD6600"/><text x="150" y="226" font-size="16" font-weight="800" fill="#fff">ΔG°</text>
+        <rect x="680" y="198" width="140" height="44" rx="10" fill="#1B3BC9"/><text x="750" y="226" font-size="16" font-weight="800" fill="#fff">K</text>
+        <text x="260" y="118" font-size="14" font-weight="700" fill="#8C3600" transform="rotate(-31 260 118)">ΔG° = −nFE°</text>
+        <text x="640" y="118" font-size="14" font-weight="700" fill="#040084" transform="rotate(31 640 118)">E° = (0.0592/n) log K</text>
+        <text x="450" y="243" font-size="14" font-weight="700" fill="#1B3BC9">ΔG° = −RT ln K</text>
+      </g>
+      <g font-size="12.5" fill="#141a33">
+        <text x="450" y="110" text-anchor="middle" font-weight="800" fill="#040084">Spontaneous (as written)</text>
+        <text x="450" y="130" text-anchor="middle">E° &gt; 0 &nbsp;·&nbsp; ΔG° &lt; 0 &nbsp;·&nbsp; K &gt; 1</text>
+        <text x="450" y="158" text-anchor="middle" font-weight="800" fill="#8C3600">Non-spontaneous</text>
+        <text x="450" y="178" text-anchor="middle">E° &lt; 0 &nbsp;·&nbsp; ΔG° &gt; 0 &nbsp;·&nbsp; K &lt; 1</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 2.5</b> Three ways of saying the same thing. Knowing any one of E°, ΔG°, or K gives the other two. n is the moles of electrons in the balanced equation — the one place where coefficients <em>do</em> matter.</figcaption>
+  </figure>
+
+  <div class="we"><div class="head"><span class="tag">Worked Example 2.6</span> ΔG° and K from E°</div><div class="body">
+    <p>For the Daniell cell, Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu, E°<sub>cell</sub> = 1.10 V. Find ΔG° and K at 25 °C.</p>
+    <div class="gresa">
+      <div>Given</div><div>E° = 1.10 V; n = 2 (two electrons per Zn); F = 96 485 C/mol; T = 298 K</div>
+      <div>Required</div><div>ΔG°, K</div>
+      <div>Equation</div><div>ΔG° = −nFE°; log K = nE°/0.0592</div>
+      <div>Solution</div><div>ΔG° = −(2)(96 485 C/mol)(1.10 J/C) = −2.12 × 10<sup>5</sup> J/mol = −212 kJ/mol<br>log K = (2)(1.10)/0.0592 = 37.2 → K = 10<sup>37.2</sup> ≈ 1.6 × 10<sup>37</sup></div>
+      <div>Answer</div><div><span class="ans">ΔG° = −212 kJ/mol; K ≈ 2 × 10³⁷</span> — the reaction goes essentially to completion; after discharge, virtually no Cu<sup>2+</sup> remains.</div>
+    </div>
+  </div></div>
+
+  <p>Compare: the Al–Ag cell (2.46 V, n = 3) has ΔG° = −(3)(96 485)(2.46) = −712 kJ/mol. More volts <em>and</em> more electrons per mole of reaction mean far more energy per mole of metal consumed — the thinking behind choosing light, low-E° metals like Li and Al for high-energy batteries.</p>
+
+  <div class="callout eng"><span class="label">Engineering connection</span>Specific energy (Wh/kg) of a battery chemistry is set by E°<sub>cell</sub> × charge per kilogram of reactants. Lithium (E° = −3.04 V, M = 6.94 g/mol) delivers about 3860 Ah per kg of metal; lead (E° = −0.13 V, M = 207 g/mol) delivers 259 Ah/kg. That ratio is the fundamental reason an EV pack is lithium-based and a starter battery can still be lead.</div>
+
+  <details class="check"><summary>Check yourself — A reaction has K = 1 × 10<sup>−6</sup> and n = 1. What is E°<sub>cell</sub>, and is it spontaneous under standard conditions?</summary><div class="a">E° = (0.0592/1) log(10<sup>−6</sup>) = 0.0592 × (−6) = <b>−0.355 V</b>. Negative: not spontaneous as written; the reverse reaction is (E° = +0.355 V).</div></details>
+</section>
+
+<!-- ============ 2.6 NERNST ============ -->
+<section class="ch" id="s6">
+  <h2><span class="num">2.6</span>Nonstandard Conditions: The Nernst Equation</h2>
+  <p class="lead"><b>Guiding question:</b> Real cells are never at exactly 1 M. How does voltage change as a battery drains?</p>
+  <p>As a cell discharges, reactants are consumed and products accumulate. By Le Châtelier's principle the driving force weakens, and the voltage falls until it reaches zero at equilibrium. The <span class="keyterm">Nernst equation</span> quantifies this using the reaction quotient Q (products over reactants, each raised to its coefficient, solids and pure liquids omitted):</p>
+  <span class="eq">E<sub>cell</sub> = E°<sub>cell</sub> − (RT/nF) ln Q &nbsp;&nbsp;=&nbsp;&nbsp; E°<sub>cell</sub> − (0.0592 V / n) log Q &nbsp;&nbsp;(at 25 °C)</span>
+
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="Cell voltage versus log Q for the Daniell cell, and a concentration cell">
+      <!-- left: plot -->
+      <g transform="translate(40,20)">
+        <line x1="60" y1="20" x2="60" y2="230" stroke="#555b73" stroke-width="1.5"/><line x1="60" y1="230" x2="420" y2="230" stroke="#555b73" stroke-width="1.5"/>
+        <text x="20" y="125" font-size="11" fill="#555b73" transform="rotate(-90 20 125)" text-anchor="middle">E cell (V)</text>
+        <text x="240" y="264" text-anchor="middle" font-size="11" fill="#555b73">log Q = log([Zn²⁺]/[Cu²⁺])</text>
+        <!-- axis ticks: log Q from -10 to +37 → x 60..420; E from 0..1.4 → y 230..30 -->
+        <g font-size="10" fill="#555b73" text-anchor="middle"><text x="60" y="244">−10</text><text x="137" y="244">0</text><text x="214" y="244">10</text><text x="291" y="244">20</text><text x="368" y="244">30</text><text x="420" y="244">37</text></g>
+        <g font-size="10" fill="#555b73" text-anchor="end"><text x="54" y="233">0</text><text x="54" y="162">0.5</text><text x="54" y="90">1.0</text></g>
+        <!-- line: E = 1.10 - 0.0296*logQ ; at logQ=-10: 1.396 (y=30); at 37.2: 0 (y=230) -->
+        <line x1="60" y1="31" x2="422" y2="230" stroke="#FD6600" stroke-width="3"/>
+        <circle cx="137" cy="73" r="6" fill="#040084"/><text x="150" y="68" font-size="11" font-weight="800" fill="#040084">standard: Q = 1, E° = 1.10 V</text>
+        <circle cx="422" cy="230" r="6" fill="#1B3BC9"/><text x="330" y="212" font-size="11" font-weight="800" fill="#1B3BC9">equilibrium: Q = K, E = 0</text>
+        <circle cx="152" cy="81" r="5" fill="#8C3600"/><text x="165" y="100" font-size="10.5" fill="#8C3600">[Cu²⁺] = 0.01 M: 1.04 V</text>
+        <text x="240" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#040084">Voltage falls as the cell discharges (slope −0.0592/n per decade)</text>
+      </g>
+      <!-- right: concentration cell -->
+      <g transform="translate(520,30)">
+        <rect width="360" height="230" rx="12" fill="#F1F3FC" stroke="#C9CFEC"/>
+        <text x="180" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#040084">Concentration cell: same metal, different [ion]</text>
+        <rect x="40" y="60" width="110" height="110" fill="#EEF0F8" stroke="#8A8FA8"/><rect x="210" y="60" width="110" height="110" fill="#DCE7F6" stroke="#8A8FA8"/>
+        <rect x="88" y="45" width="14" height="110" fill="#FD6600"/><rect x="258" y="45" width="14" height="110" fill="#FD6600"/>
+        <path d="M95 45 V30 H265 V45" fill="none" stroke="#141a33" stroke-width="2"/>
+        <path d="M130 75 V62 H230 V75" fill="none" stroke="#8A8FA8" stroke-width="8"/>
+        <text x="95" y="188" text-anchor="middle" font-size="11" fill="#040084" font-weight="700">Cu | 0.01 M Cu²⁺</text><text x="95" y="204" text-anchor="middle" font-size="10.5" fill="#8C3600">anode (dilute)</text>
+        <text x="265" y="188" text-anchor="middle" font-size="11" fill="#040084" font-weight="700">Cu | 1.0 M Cu²⁺</text><text x="265" y="204" text-anchor="middle" font-size="10.5" fill="#8C3600">cathode (concentrated)</text>
+        <text x="180" y="224" text-anchor="middle" font-size="11" fill="#555b73">E° = 0, yet E = −(0.0592/2) log(0.01/1.0) = +0.059 V</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 2.6</b> Left: E<sub>cell</sub> versus log Q for the Daniell cell. Right: a concentration cell generates voltage purely from a concentration difference — the origin of corrosion under deposits and in crevices (§2.9).</figcaption>
+  </figure>
+
+  <div class="we"><div class="head"><span class="tag">Worked Example 2.7</span> A partly discharged Daniell cell</div><div class="body">
+    <p>Calculate E<sub>cell</sub> for Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu at 25 °C when [Zn<sup>2+</sup>] = 1.0 M and [Cu<sup>2+</sup>] = 0.010 M.</p>
+    <div class="gresa">
+      <div>Given</div><div>E° = 1.10 V; n = 2; [Zn<sup>2+</sup>] = 1.0 M; [Cu<sup>2+</sup>] = 0.010 M</div>
+      <div>Required</div><div>E<sub>cell</sub></div>
+      <div>Equation</div><div>E = E° − (0.0592/n) log Q; Q = [Zn<sup>2+</sup>]/[Cu<sup>2+</sup>] (solids omitted)</div>
+      <div>Solution</div><div>Q = 1.0/0.010 = 100; log Q = 2<br>E = 1.10 − (0.0592/2)(2) = 1.10 − 0.059 = 1.04 V</div>
+      <div>Answer</div><div><span class="ans">E<sub>cell</sub> = 1.04 V</span> — a 100-fold drop in Cu<sup>2+</sup> costs only 0.06 V. Voltage is a weak (logarithmic) function of concentration, which is why batteries hold a fairly flat voltage until nearly empty.</div>
+    </div>
+  </div></div>
+
+  <div class="callout eng"><span class="label">Engineering connection</span>A pH meter is a Nernst equation in a box: the glass electrode's potential changes by 0.0592 V per pH unit at 25 °C. Dissolved-oxygen probes, chloride sensors in concrete, and the lambda (O<sub>2</sub>) sensor in a car's exhaust all convert a concentration into a voltage this way — and all need temperature compensation because RT/F changes with T.</div>
+
+  <details class="check"><summary>Check yourself — In the concentration cell of Figure 2.6, what happens to the voltage as it operates, and what are the concentrations when it stops?</summary><div class="a">The dilute side (anode) gains Cu<sup>2+</sup> as copper dissolves; the concentrated side (cathode) loses Cu<sup>2+</sup> as copper plates out. Q → 1, so E falls toward zero. The cell stops when both compartments reach the same concentration (about 0.505 M if volumes are equal).</div></details>
+</section>
+<!-- ============ 2.7 BATTERIES & FUEL CELLS ============ -->
+<section class="ch" id="s7">
+  <h2><span class="num">2.7</span>Batteries and Fuel Cells</h2>
+  <p class="lead"><b>Guiding question:</b> What separates a battery you throw away, a battery you recharge, and a fuel cell you refuel?</p>
+  <p>A <span class="keyterm">battery</span> is one or more voltaic cells packaged with their own reactants. A <span class="keyterm">primary</span> battery is discarded when the reactants are used up; a <span class="keyterm">secondary</span> (rechargeable) battery can run its reaction backward by applying an external voltage — it becomes an electrolytic cell while charging. A <span class="keyterm">fuel cell</span> is a voltaic cell whose reactants are fed continuously from outside, so it never "runs down" while fuel is supplied.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Cell</th><th>Anode (oxidation)</th><th>Cathode (reduction)</th><th>E (V)</th><th>Where it is used / notes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Alkaline</b> (primary)</td><td>Zn + 2 OH⁻ → ZnO + H<sub>2</sub>O + 2 e⁻</td><td>2 MnO<sub>2</sub> + H<sub>2</sub>O + 2 e⁻ → Mn<sub>2</sub>O<sub>3</sub> + 2 OH⁻</td><td class="c">1.5</td><td>Flashlights, remotes. KOH paste electrolyte.</td></tr>
+      <tr><td><b>Lead–acid</b> (secondary)</td><td>Pb + HSO<sub>4</sub>⁻ → PbSO<sub>4</sub> + H⁺ + 2 e⁻</td><td>PbO<sub>2</sub> + 3 H⁺ + HSO<sub>4</sub>⁻ + 2 e⁻ → PbSO<sub>4</sub> + 2 H<sub>2</sub>O</td><td class="c">2.0 / cell (12 V = 6 cells)</td><td>Vehicle starters, UPS, solar storage. Cheap, heavy, recyclable. Acid density tracks state of charge.</td></tr>
+      <tr><td><b>Nickel–metal hydride</b> (secondary)</td><td>MH + OH⁻ → M + H<sub>2</sub>O + e⁻</td><td>NiOOH + H<sub>2</sub>O + e⁻ → Ni(OH)<sub>2</sub> + OH⁻</td><td class="c">1.2</td><td>Hybrid vehicles, cordless tools. Tolerant of abuse.</td></tr>
+      <tr><td><b>Lithium-ion</b> (secondary)</td><td>Li<sub>x</sub>C<sub>6</sub> → x Li⁺ + 6 C + x e⁻</td><td>Li<sub>1−x</sub>CoO<sub>2</sub> + x Li⁺ + x e⁻ → LiCoO<sub>2</sub></td><td class="c">3.6–3.7</td><td>Phones, laptops, EVs, grid storage. Highest specific energy; needs a battery-management system for safety.</td></tr>
+      <tr><td><b>Hydrogen fuel cell</b> (PEM)</td><td>H<sub>2</sub> → 2 H⁺ + 2 e⁻</td><td>½ O<sub>2</sub> + 2 H⁺ + 2 e⁻ → H<sub>2</sub>O</td><td class="c">1.23 (theory) ≈ 0.7 (operating)</td><td>Buses, forklifts, backup power. Only product is water. Platinum catalyst.</td></tr>
+    </tbody>
+  </table></div>
+
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="Lead–acid cell during discharge and charge, and a lithium-ion cell">
+      <!-- lead acid -->
+      <g transform="translate(20,20)">
+        <rect width="420" height="290" rx="12" fill="#F1F3FC" stroke="#C9CFEC"/>
+        <text x="210" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#040084">Lead–acid cell</text>
+        <rect x="30" y="60" width="360" height="170" fill="#DCE7F6" stroke="#8A8FA8"/><text x="210" y="222" text-anchor="middle" font-size="11" fill="#555b73">H₂SO₄(aq) electrolyte · density 1.28 (charged) → 1.10 (discharged)</text>
+        <rect x="90" y="45" width="40" height="160" fill="#8A8FA8" stroke="#555b73"/><text x="110" y="135" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Pb</text>
+        <rect x="290" y="45" width="40" height="160" fill="#8C3600" stroke="#555b73"/><text x="310" y="135" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">PbO₂</text>
+        <text x="110" y="250" text-anchor="middle" font-size="11" font-weight="800" fill="#040084">anode (−)</text><text x="310" y="250" text-anchor="middle" font-size="11" font-weight="800" fill="#8C3600">cathode (+)</text>
+        <text x="210" y="100" text-anchor="middle" font-size="11" fill="#141a33">discharge →</text><text x="210" y="118" text-anchor="middle" font-size="11" fill="#141a33">← charge</text>
+        <text x="210" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#040084">Pb + PbO₂ + 2 H₂SO₄ ⇌ 2 PbSO₄ + 2 H₂O</text>
+        <text x="210" y="270" text-anchor="middle" font-size="10.5" fill="#555b73">Both electrodes become PbSO₄ on discharge; charging reverses it.</text><text x="210" y="284" text-anchor="middle" font-size="10.5" fill="#555b73">2.0 V per cell; six cells in series = 12 V.</text>
+      </g>
+      <!-- Li-ion -->
+      <g transform="translate(460,20)">
+        <rect width="420" height="290" rx="12" fill="#FFEBDD" stroke="#FFC69C"/>
+        <text x="210" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#8C3600">Lithium-ion cell (discharging)</text>
+        <rect x="40" y="60" width="110" height="160" fill="#555b73"/><text x="95" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">graphite</text><text x="95" y="162" text-anchor="middle" font-size="10" fill="#DDE1F0">LiₓC₆</text>
+        <rect x="270" y="60" width="110" height="160" fill="#040084"/><text x="325" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">LiCoO₂</text><text x="325" y="162" text-anchor="middle" font-size="10" fill="#DDE3FB">layered oxide</text>
+        <rect x="150" y="60" width="120" height="160" fill="#fff" stroke="#C9CFEC"/><text x="210" y="90" text-anchor="middle" font-size="10" fill="#555b73">organic electrolyte</text><text x="210" y="104" text-anchor="middle" font-size="10" fill="#555b73">+ porous separator</text>
+        <g fill="#FD6600"><circle cx="175" cy="140" r="6"/><circle cx="210" cy="160" r="6"/><circle cx="245" cy="135" r="6"/></g>
+        <text x="210" y="185" text-anchor="middle" font-size="11" font-weight="800" fill="#8C3600">Li⁺ →</text>
+        <path d="M95 60 V50 H325 V60" fill="none" stroke="#141a33" stroke-width="2"/><text x="210" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#141a33">e⁻ → through load</text>
+        <text x="95" y="245" text-anchor="middle" font-size="11" font-weight="800" fill="#040084">anode (−)</text><text x="325" y="245" text-anchor="middle" font-size="11" font-weight="800" fill="#8C3600">cathode (+)</text>
+        <text x="210" y="272" text-anchor="middle" font-size="10.5" fill="#555b73">Li⁺ "rocks" between host lattices (intercalation) — no metal is dissolved or plated,</text><text x="210" y="286" text-anchor="middle" font-size="10.5" fill="#555b73">which is why the cell survives thousands of cycles. 3.7 V per cell.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 2.7</b> Two rechargeable chemistries. The lead–acid cell changes the solid electrodes chemically; the lithium-ion cell shuttles ions between layered hosts.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 900 260" role="img" aria-label="Proton-exchange membrane hydrogen fuel cell">
+      <defs><marker id="a7" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#FD6600"/></marker></defs>
+      <rect x="240" y="40" width="80" height="180" fill="#C9CFEC" stroke="#8A8FA8"/><text x="280" y="135" text-anchor="middle" font-size="11" font-weight="800" fill="#040084" transform="rotate(-90 280 135)">anode (Pt/C)</text>
+      <rect x="320" y="40" width="60" height="180" fill="#FFEBDD" stroke="#FFC69C"/><text x="350" y="135" text-anchor="middle" font-size="11" font-weight="800" fill="#8C3600" transform="rotate(-90 350 135)">PEM (H⁺ only)</text>
+      <rect x="380" y="40" width="80" height="180" fill="#C9CFEC" stroke="#8A8FA8"/><text x="420" y="135" text-anchor="middle" font-size="11" font-weight="800" fill="#040084" transform="rotate(-90 420 135)">cathode (Pt/C)</text>
+      <g stroke="#1B3BC9" stroke-width="3" fill="none" marker-end="url(#a7)"><path d="M120 130 H230"/><path d="M580 130 H470"/></g>
+      <text x="170" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#040084">H₂ in</text><text x="525" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#040084">O₂ (air) in</text>
+      <g stroke="#FD6600" stroke-width="2.5" fill="none" marker-end="url(#a7)"><path d="M322 60 H372"/><path d="M322 205 H372"/></g>
+      <text x="350" y="54" text-anchor="middle" font-size="10" fill="#8C3600">H⁺</text><text x="350" y="218" text-anchor="middle" font-size="10" fill="#8C3600">H⁺</text>
+      <path d="M280 40 V18 H420 V40" fill="none" stroke="#141a33" stroke-width="3"/><text x="350" y="12" text-anchor="middle" font-size="12" font-weight="800" fill="#141a33">e⁻ → external circuit (motor)</text>
+      <text x="460" y="245" font-size="12" font-weight="700" fill="#1B3BC9">H₂O + heat out →</text>
+      <g font-size="12" fill="#141a33">
+        <text x="40" y="60" font-weight="800" fill="#040084">Anode</text><text x="40" y="78">H₂ → 2 H⁺ + 2 e⁻</text>
+        <text x="660" y="60" font-weight="800" fill="#8C3600">Cathode</text><text x="660" y="78">½ O₂ + 2 H⁺ + 2 e⁻ → H₂O</text>
+        <text x="660" y="190" font-weight="800" fill="#040084">Overall</text><text x="660" y="208">H₂ + ½ O₂ → H₂O</text><text x="660" y="226">E° = 1.23 V · ΔG° = −237 kJ/mol</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 2.8</b> A proton-exchange-membrane (PEM) fuel cell. The membrane passes protons but blocks electrons, forcing them through the external circuit. Stacks of ~400 cells give the ~300 V an electric drivetrain needs.</figcaption>
+  </figure>
+
+  <div class="we"><div class="head"><span class="tag">Worked Example 2.8</span> Battery capacity from stoichiometry</div><div class="body">
+    <p>A 12-V lead–acid battery is rated 60 A·h. What minimum mass of lead (Pb) must each cell's negative plates contain to deliver this charge? (1 A·h = 3600 C.)</p>
+    <div class="gresa">
+      <div>Given</div><div>Q = 60 A·h = 2.16 × 10<sup>5</sup> C; anode: Pb → PbSO<sub>4</sub>, n = 2 e⁻ per Pb; F = 96 485 C/mol; M(Pb) = 207.2 g/mol. Cells are in series, so the same charge passes through every cell.</div>
+      <div>Required</div><div>Mass of Pb per cell</div>
+      <div>Equation</div><div>mol e⁻ = Q/F; mol Pb = mol e⁻ / 2; m = n M</div>
+      <div>Solution</div><div>mol e⁻ = 2.16 × 10<sup>5</sup> / 96 485 = 2.24 mol; mol Pb = 1.12 mol; m = 1.12 × 207.2 = 232 g</div>
+      <div>Answer</div><div><span class="ans">≈ 232 g Pb per cell (≈ 1.4 kg for six cells), plus a similar mass of PbO₂</span> — real batteries carry 2–3× this because plates cannot be fully consumed without damage.</div>
+    </div>
+  </div></div>
+
+  <div class="callout eng"><span class="label">Engineering connection</span>Fuel cells are not limited by the Carnot efficiency that caps heat engines: the theoretical efficiency is ΔG°/ΔH° = 237/286 = 83 %, and practical stacks reach 50–60 % versus ~30 % for a diesel generator (Chapter 1, Problem A6). The catch is producing hydrogen — most is still made from natural gas, which moves the CO<sub>2</sub> upstream rather than eliminating it.</div>
+
+  <details class="check"><summary>Check yourself — Why does a lead–acid battery's voltage not change much as it discharges, yet a hydrometer can still tell you its state of charge?</summary><div class="a">Voltage depends logarithmically on concentration (Nernst), so it stays near 2.0 V per cell over most of the discharge. The electrolyte's <em>density</em>, however, changes linearly with the amount of H<sub>2</sub>SO<sub>4</sub> consumed (1.28 → 1.10 g/mL), so a hydrometer tracks the stoichiometry directly.</div></details>
+</section>
+
+<!-- ============ 2.8 ELECTROLYSIS ============ -->
+<section class="ch" id="s8">
+  <h2><span class="num">2.8</span>Electrolysis and Faraday's Law</h2>
+  <p class="lead"><b>Guiding question:</b> If a voltaic cell turns chemistry into electricity, what turns electricity back into chemistry — and how much?</p>
+  <p>An <span class="keyterm">electrolytic cell</span> uses an external power source to drive a non-spontaneous redox reaction (ΔG &gt; 0). The labels are the same — oxidation still happens at the anode, reduction at the cathode — but now the anode is connected to the <em>positive</em> terminal of the supply and the cathode to the negative. Charging a battery, electroplating, refining copper, producing aluminum, and making chlorine are all electrolysis.</p>
+  <span class="eq">Q = I × t &nbsp;&nbsp;·&nbsp;&nbsp; mol e⁻ = Q / F &nbsp;&nbsp;·&nbsp;&nbsp; mol product = mol e⁻ ÷ (e⁻ per formula unit) &nbsp;&nbsp;·&nbsp;&nbsp; mass = mol × M</span>
+
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="Copper electroplating cell with Faraday's law calculation chain">
+      <defs><marker id="a8" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#FD6600"/></marker></defs>
+      <path d="M60 110 V250 Q60 265 75 265 H385 Q400 265 400 250 V110" fill="none" stroke="#555b73" stroke-width="3"/>
+      <rect x="63" y="140" width="334" height="123" fill="#DCE7F6"/><text x="230" y="158" text-anchor="middle" font-size="11" fill="#1B3BC9">CuSO₄(aq) + H₂SO₄</text>
+      <rect x="120" y="90" width="26" height="150" fill="#FD6600" stroke="#8C3600"/><text x="133" y="290" text-anchor="middle" font-size="12" font-weight="800" fill="#8C3600">Cu anode (+)</text>
+      <rect x="310" y="90" width="26" height="150" fill="#8A8FA8" stroke="#555b73"/><text x="323" y="290" text-anchor="middle" font-size="12" font-weight="800" fill="#040084">steel part, cathode (−)</text>
+      <rect x="306" y="130" width="4" height="110" fill="#FD6600"/><rect x="336" y="130" width="4" height="110" fill="#FD6600"/>
+      <path d="M133 90 V40 H200" fill="none" stroke="#141a33" stroke-width="3"/><path d="M260 40 H323 V90" fill="none" stroke="#141a33" stroke-width="3"/>
+      <rect x="200" y="25" width="60" height="30" rx="6" fill="#040084"/><text x="230" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">DC supply</text>
+      <text x="170" y="30" font-size="11" font-weight="800" fill="#8C3600">+</text><text x="275" y="30" font-size="11" font-weight="800" fill="#040084">−</text>
+      <g stroke="#FD6600" stroke-width="2.5" fill="none" marker-end="url(#a8)"><path d="M150 180 H295"/></g><text x="222" y="172" text-anchor="middle" font-size="11" fill="#8C3600" font-weight="700">Cu²⁺ migrates</text>
+      <text x="133" y="276" text-anchor="middle" font-size="10" fill="#555b73">Cu → Cu²⁺ + 2e⁻</text><text x="323" y="276" text-anchor="middle" font-size="10" fill="#555b73">Cu²⁺ + 2e⁻ → Cu</text>
+      <g transform="translate(440,40)">
+        <rect width="440" height="215" rx="12" fill="#F1F3FC" stroke="#C9CFEC"/>
+        <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#040084">Faraday's law — the calculation chain</text>
+        <g font-size="12.5" fill="#141a33">
+          <text x="20" y="60"><tspan font-weight="800" fill="#8C3600">current × time</tspan> → charge (C)</text>
+          <text x="20" y="88">charge ÷ 96 485 C/mol → <tspan font-weight="800" fill="#8C3600">mol e⁻</tspan></text>
+          <text x="20" y="116">mol e⁻ ÷ e⁻ per ion → <tspan font-weight="800" fill="#8C3600">mol metal</tspan></text>
+          <text x="20" y="144">mol metal × M → <tspan font-weight="800" fill="#8C3600">mass deposited</tspan></text>
+          <text x="20" y="180" fill="#555b73" font-size="11.5">Reverse the chain to find the time or current needed for a</text>
+          <text x="20" y="197" fill="#555b73" font-size="11.5">target mass or coating thickness (mass = ρ × area × thickness).</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>Figure 2.9</b> Copper electroplating. The anode dissolves at the same rate the cathode is coated, so the bath concentration stays constant. Faraday's law converts amperes and seconds into grams.</figcaption>
+  </figure>
+
+  <div class="we"><div class="head"><span class="tag">Worked Example 2.9</span> Electroplating time</div><div class="body">
+    <p>A steel bracket with surface area 150 cm² is to be copper-plated to a thickness of 25 μm (ρ<sub>Cu</sub> = 8.96 g/cm³) using 5.00 A. How long will it take, assuming 100 % current efficiency?</p>
+    <div class="gresa">
+      <div>Given</div><div>A = 150 cm²; thickness = 25 μm = 2.5 × 10<sup>−3</sup> cm; ρ = 8.96 g/cm³; I = 5.00 A; Cu<sup>2+</sup> + 2 e⁻ → Cu; M = 63.55 g/mol</div>
+      <div>Required</div><div>Time, t</div>
+      <div>Equation</div><div>m = ρ·A·thickness; mol Cu = m/M; Q = 2 × mol Cu × F; t = Q/I</div>
+      <div>Solution</div><div>V = 150 × 2.5 × 10<sup>−3</sup> = 0.375 cm³ → m = 8.96 × 0.375 = 3.36 g<br>mol Cu = 3.36/63.55 = 0.0529 mol → mol e⁻ = 0.1058 mol<br>Q = 0.1058 × 96 485 = 1.02 × 10<sup>4</sup> C → t = 1.02 × 10<sup>4</sup> / 5.00 = 2040 s</div>
+      <div>Answer</div><div><span class="ans">≈ 34 min</span> — at a typical 90 % current efficiency (some current makes H<sub>2</sub> instead), plan for about 38 min.</div>
+    </div>
+  </div></div>
+
+  <div class="callout eng"><span class="label">Engineering connection</span>Aluminum smelting (Hall–Héroult process) reduces Al<sup>3+</sup> in molten cryolite at ~4 V and hundreds of kiloamperes; the 3 e⁻ per atom and 26.98 g/mol work out to about 13–15 kWh per kg of aluminum — why smelters sit next to hydro or geothermal plants, and why recycling aluminum saves ~95 % of that energy.</div>
+
+  <details class="check"><summary>Check yourself — How many grams of aluminum are produced by 1.00 × 10<sup>5</sup> A flowing for 24 h? (Al<sup>3+</sup> + 3 e⁻ → Al)</summary><div class="a">Q = 1.00 × 10<sup>5</sup> × 86 400 = 8.64 × 10<sup>9</sup> C → 8.96 × 10<sup>4</sup> mol e⁻ → 2.99 × 10<sup>4</sup> mol Al → × 26.98 = 8.05 × 10<sup>5</sup> g ≈ <b>805 kg per pot per day</b>.</div></details>
+</section>
+
+<!-- ============ 2.9 CORROSION ============ -->
+<section class="ch" id="s9">
+  <h2><span class="num">2.9</span>Corrosion: The Unwanted Voltaic Cell</h2>
+  <p class="lead"><b>Guiding question:</b> Why does steel rust faster at the waterline, under a bolt head, or next to a brass fitting — and how do engineers stop it?</p>
+  <p><span class="keyterm">Corrosion</span> is the spontaneous electrochemical oxidation of a metal by its environment. Rusting is not a simple "iron + oxygen" reaction on one spot: it is a voltaic cell in which different regions of the same metal surface act as anode and cathode, with water (containing dissolved O<sub>2</sub> and ions) as the electrolyte. Corrosion costs an estimated 3–4 % of GDP in industrialized economies, which makes it the most economically important redox reaction an engineer will ever meet.</p>
+
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="Electrochemical mechanism of iron rusting under a water droplet">
+      <defs><marker id="a9" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#FD6600"/></marker></defs>
+      <rect x="40" y="200" width="820" height="85" fill="#8A8FA8"/><text x="450" y="308" text-anchor="middle" font-size="13" font-weight="800" fill="#040084">Steel surface</text>
+      <path d="M180 200 Q450 20 720 200 Z" fill="#DCE7F6" stroke="#1B3BC9" stroke-width="2"/>
+      <text x="450" y="80" text-anchor="middle" font-size="12" fill="#1B3BC9" font-weight="700">water droplet (O₂ dissolves at the edges, where it is thin)</text>
+      <!-- anode region -->
+      <rect x="400" y="196" width="100" height="8" fill="#FD6600"/><text x="450" y="230" text-anchor="middle" font-size="12" font-weight="800" fill="#FFEBDD">ANODE (center, low O₂)</text><text x="450" y="248" text-anchor="middle" font-size="11" fill="#FFEBDD">Fe → Fe²⁺ + 2e⁻</text>
+      <!-- cathode regions -->
+      <rect x="190" y="196" width="80" height="8" fill="#040084"/><rect x="630" y="196" width="80" height="8" fill="#040084"/>
+      <text x="230" y="230" text-anchor="middle" font-size="12" font-weight="800" fill="#DDE3FB">CATHODE (edge)</text><text x="230" y="248" text-anchor="middle" font-size="10.5" fill="#DDE3FB">O₂ + 2H₂O + 4e⁻ → 4OH⁻</text>
+      <text x="670" y="230" text-anchor="middle" font-size="12" font-weight="800" fill="#DDE3FB">CATHODE (edge)</text><text x="670" y="248" text-anchor="middle" font-size="10.5" fill="#DDE3FB">O₂ + 2H₂O + 4e⁻ → 4OH⁻</text>
+      <!-- electron flow in metal -->
+      <g stroke="#FD6600" stroke-width="2.5" fill="none" marker-end="url(#a9)"><path d="M400 255 Q320 265 275 258"/><path d="M500 255 Q580 265 625 258"/></g>
+      <text x="340" y="280" text-anchor="middle" font-size="10.5" fill="#FFD9BF" font-weight="700">e⁻ through metal</text><text x="560" y="280" text-anchor="middle" font-size="10.5" fill="#FFD9BF" font-weight="700">e⁻ through metal</text>
+      <!-- ions in water -->
+      <g font-size="11" font-weight="700"><text x="440" y="170" fill="#8C3600">Fe²⁺</text><text x="300" y="150" fill="#040084">OH⁻</text><text x="580" y="150" fill="#040084">OH⁻</text></g>
+      <g stroke="#1B3BC9" stroke-width="1.5" fill="none" stroke-dasharray="4 3"><path d="M320 155 L420 165"/><path d="M580 155 L480 165"/></g>
+      <!-- rust ring -->
+      <g fill="#8C3600"><circle cx="340" cy="190" r="6"/><circle cx="360" cy="185" r="5"/><circle cx="540" cy="185" r="5"/><circle cx="560" cy="190" r="6"/></g>
+      <text x="450" y="120" text-anchor="middle" font-size="11" fill="#8C3600" font-weight="700">Fe²⁺ + OH⁻ meet → Fe(OH)₂ → oxidized by O₂ → Fe₂O₃·xH₂O (rust) deposits in a ring</text>
+      <rect x="40" y="18" width="250" height="48" rx="10" fill="#F1F3FC" stroke="#C9CFEC"/>
+      <text x="165" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#040084">Overall</text><text x="165" y="56" text-anchor="middle" font-size="10.5" fill="#141a33">2 Fe + O₂ + 2 H₂O → 2 Fe(OH)₂ (then → rust)</text>
+      <rect x="610" y="18" width="250" height="48" rx="10" fill="#FFEBDD" stroke="#FFC69C"/>
+      <text x="735" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#8C3600">E° of the cell</text><text x="735" y="56" text-anchor="middle" font-size="10.5" fill="#141a33">0.40 − (−0.44) = +0.84 V → spontaneous</text>
+    </svg>
+    <figcaption><b>Figure 2.10</b> Rusting under a water droplet. Oxygen-rich edges become cathodes, the oxygen-starved center becomes the anode and pits. Rust forms where Fe<sup>2+</sup> and OH<sup>−</sup> meet — often away from the pit itself, which is why damage is hidden.</figcaption>
+  </figure>
+
+  <h3>Why corrosion speeds up</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Factor</th><th>Electrochemical reason</th><th>Where you see it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Dissolved salts</b> (Cl⁻ especially)</td><td>Raise electrolyte conductivity; Cl⁻ breaks down protective oxide films</td><td>Marine structures, road salt, coastal buildings, chloride in concrete</td></tr>
+      <tr><td><b>Acidity</b> (low pH)</td><td>Adds a second cathode reaction, 2 H⁺ + 2 e⁻ → H<sub>2</sub>; raises E of the O<sub>2</sub> reaction</td><td>Acid rain, industrial fumes, acid mine drainage</td></tr>
+      <tr><td><b>Dissimilar metals in contact</b> (galvanic corrosion)</td><td>The less noble metal becomes a sacrificial anode for the more noble one</td><td>Steel bolts in aluminum, brass valves on steel pipe, copper roof over steel gutters</td></tr>
+      <tr><td><b>Oxygen concentration differences</b></td><td>Concentration cell — low-O<sub>2</sub> region becomes anode</td><td>Under gaskets, deposits, bolt heads; crevices; buried pipe where soil changes</td></tr>
+      <tr><td><b>Stress and strain</b></td><td>Strained metal is slightly more anodic; cracks concentrate attack</td><td>Bent nails, welds, cold-worked sheet; stress-corrosion cracking</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Corrosion prevention</h3>
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="Three corrosion-protection strategies: coating, sacrificial anode, and impressed current">
+      <defs><marker id="a10" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#FD6600"/></marker></defs>
+      <!-- 1 coating -->
+      <g transform="translate(20,20)">
+        <rect width="270" height="260" rx="12" fill="#F1F3FC" stroke="#C9CFEC"/>
+        <text x="135" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#040084">1 · Barrier &amp; galvanizing</text>
+        <rect x="40" y="110" width="190" height="60" fill="#8A8FA8"/><text x="135" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">steel</text>
+        <rect x="40" y="96" width="190" height="14" fill="#C9CFEC" stroke="#555b73"/><text x="135" y="88" text-anchor="middle" font-size="11" fill="#040084" font-weight="700">zinc coat (galvanizing)</text>
+        <path d="M120 96 L150 96 L140 110 L130 110 Z" fill="#DCE7F6"/><text x="135" y="188" text-anchor="middle" font-size="10.5" fill="#555b73">scratch exposes steel —</text><text x="135" y="203" text-anchor="middle" font-size="10.5" fill="#555b73">but Zn (−0.76) corrodes first,</text><text x="135" y="218" text-anchor="middle" font-size="10.5" fill="#555b73">so the steel stays protected</text>
+        <text x="135" y="245" text-anchor="middle" font-size="10.5" fill="#8C3600" font-weight="700">Paint/epoxy = barrier only; a scratch</text><text x="135" y="259" text-anchor="middle" font-size="10.5" fill="#8C3600" font-weight="700">in tin plate makes rusting worse</text>
+      </g>
+      <!-- 2 sacrificial -->
+      <g transform="translate(315,20)">
+        <rect width="270" height="260" rx="12" fill="#FFEBDD" stroke="#FFC69C"/>
+        <text x="135" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#8C3600">2 · Sacrificial anode</text>
+        <rect x="30" y="60" width="210" height="190" fill="#D9C9A8"/><text x="135" y="75" text-anchor="middle" font-size="10" fill="#555b73">wet soil / seawater</text>
+        <rect x="60" y="130" width="130" height="30" rx="4" fill="#8A8FA8"/><text x="125" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">steel pipe (cathode)</text>
+        <rect x="205" y="110" width="22" height="70" rx="4" fill="#FD6600"/><text x="216" y="200" text-anchor="middle" font-size="10" fill="#8C3600" font-weight="800">Mg or Zn</text>
+        <path d="M216 110 V95 H125 V130" fill="none" stroke="#141a33" stroke-width="2"/>
+        <g stroke="#FD6600" stroke-width="2.5" fill="none" marker-end="url(#a10)"><path d="M205 97 H140"/></g><text x="170" y="92" text-anchor="middle" font-size="10" fill="#8C3600" font-weight="700">e⁻</text>
+        <text x="135" y="232" text-anchor="middle" font-size="10.5" fill="#555b73">Anode dissolves instead of the pipe;</text><text x="135" y="246" text-anchor="middle" font-size="10.5" fill="#555b73">replaced every few years. Ships, tanks, piers.</text>
+      </g>
+      <!-- 3 impressed current -->
+      <g transform="translate(610,20)">
+        <rect width="270" height="260" rx="12" fill="#F1F3FC" stroke="#C9CFEC"/>
+        <text x="135" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#040084">3 · Impressed current</text>
+        <rect x="30" y="60" width="210" height="190" fill="#D9C9A8"/>
+        <rect x="60" y="150" width="130" height="30" rx="4" fill="#8A8FA8"/><text x="125" y="170" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">pipeline (cathode)</text>
+        <rect x="210" y="120" width="16" height="80" rx="4" fill="#555b73"/><text x="218" y="215" text-anchor="middle" font-size="10" fill="#040084" font-weight="700">inert anode</text>
+        <rect x="100" y="70" width="60" height="26" rx="6" fill="#040084"/><text x="130" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">DC rectifier</text>
+        <path d="M100 83 H70 V150" fill="none" stroke="#141a33" stroke-width="2"/><path d="M160 83 H218 V120" fill="none" stroke="#141a33" stroke-width="2"/>
+        <text x="85" y="78" font-size="10" font-weight="800" fill="#040084">−</text><text x="170" y="78" font-size="10" font-weight="800" fill="#8C3600">+</text>
+        <text x="135" y="232" text-anchor="middle" font-size="10.5" fill="#555b73">Rectifier forces the pipe negative; anode is</text><text x="135" y="246" text-anchor="middle" font-size="10.5" fill="#555b73">graphite or mixed-metal oxide. Long pipelines.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 2.11</b> Protection strategies. Galvanizing and sacrificial anodes work because zinc and magnesium sit <em>below</em> iron on the potential ladder; impressed current achieves the same with a power supply instead of a consumable metal.</figcaption>
+  </figure>
+
+  <div class="tw"><table>
+    <thead><tr><th>Method</th><th>How it works electrochemically</th><th>Typical use</th></tr></thead>
+    <tbody>
+      <tr><td><b>Barrier coatings</b> (paint, epoxy, polymer, enamel)</td><td>Keep electrolyte and O<sub>2</sub> away; no protection where breached</td><td>Buildings, vehicles, pipelines (with CP)</td></tr>
+      <tr><td><b>Galvanizing</b> (Zn coat)</td><td>Barrier + sacrificial anode where scratched</td><td>Roofing, fencing, structural steel, rebar</td></tr>
+      <tr><td><b>Sacrificial anodes</b> (Mg, Zn, Al)</td><td>Anode at lower E° supplies electrons; structure becomes a cathode</td><td>Ship hulls, water heaters, tanks, offshore platforms</td></tr>
+      <tr><td><b>Impressed-current CP</b></td><td>External DC drives structure to −0.85 V vs Cu/CuSO<sub>4</sub></td><td>Long pipelines, large tanks, reinforced concrete</td></tr>
+      <tr><td><b>Passivation / alloying</b></td><td>Cr in stainless steel forms a self-healing Cr<sub>2</sub>O<sub>3</sub> film; Al forms Al<sub>2</sub>O<sub>3</sub>; weathering steel forms a stable patina</td><td>Chemical plant, food equipment, architecture</td></tr>
+      <tr><td><b>Inhibitors</b></td><td>Chromates, phosphates, amines adsorb on the surface and block anodic or cathodic sites</td><td>Cooling water, boilers, engine coolant</td></tr>
+      <tr><td><b>Design</b></td><td>Avoid dissimilar-metal contact (dielectric unions), crevices, water traps; ensure drainage</td><td>Every structure</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="we"><div class="head"><span class="tag">Worked Example 2.10</span> Galvanic couples on a site</div><div class="body">
+    <p>Two details on a coastal structure are questioned: (a) steel bolts fastening an aluminum walkway, and (b) a brass (Cu–Zn) valve threaded onto a steel pipe. For each, identify which metal corrodes and explain whether the geometry makes it better or worse.</p>
+    <div class="gresa">
+      <div>Given</div><div>E°: Al −1.66; Fe −0.44; Cu +0.34 (brass behaves near copper). Seawater electrolyte.</div>
+      <div>Solution</div><div>(a) Al is far below Fe → <b>the aluminum walkway corrodes</b> around each bolt. Large anode (walkway) with a small cathode (bolt) spreads the attack thinly — tolerable but still wrong. Fix: stainless or coated bolts with nylon isolation washers.<br>(b) Fe is below Cu → <b>the steel pipe corrodes</b> next to the valve. Here the anode (pipe) is large relative to the small cathode — but the attack concentrates in the threads, where the pipe wall is thinnest. Fix: a dielectric union, or an all-steel or all-brass transition.</div>
+      <div>Answer</div><div><span class="ans">(a) Aluminum corrodes; (b) steel corrodes.</span> Rule: never let a <em>small</em> anode serve a <em>large</em> cathode — the current density on the small anode makes it fail fast.</div>
+    </div>
+  </div></div>
+
+  <div class="callout eng"><span class="label">Engineering connection</span>Chloride attack on reinforcing steel is the main reason coastal concrete structures fail early. Cl<sup>−</sup> penetrates the concrete, destroys the passive film on the rebar, and the rust that forms occupies 2–6 times the volume of the steel it replaces — cracking the concrete from inside. Countermeasures are all from this chapter: low-permeability concrete (barrier), epoxy-coated or galvanized rebar, and impressed-current cathodic protection of the rebar cage.</div>
+
+  <details class="check"><summary>Check yourself — A homeowner fixes a galvanized roof with copper nails. Predict the outcome and explain.</summary><div class="a">Zinc (−0.76 V) is far below copper (+0.34 V). Around every copper nail the zinc coating becomes an anode and dissolves; once gone, the steel underneath (−0.44 V) is also below copper and rusts. Rust streaks and holes appear at each nail within a few rainy seasons. Galvanized or stainless nails should have been used.</div></details>
+</section>
+<!-- ============ SUMMARY ============ -->
+<section class="ch accent" id="summary">
+  <h2><span class="num">§</span>Chapter Summary — One-Page Cheat Sheet</h2>
+  <div class="sum">
+    <div class="s"><b>Redox</b><p>Oxidation = loss of e⁻ (number up); reduction = gain (number down). Reducing agent is oxidized; oxidizing agent is reduced. A free element on one side only ⇒ redox.</p></div>
+    <div class="s"><b>Half-reaction method</b><p>Split → balance atoms (not O, H) → O with H<sub>2</sub>O → H with H<sup>+</sup> → charge with e⁻ → equalize e⁻ → add. Basic: add OH<sup>−</sup> to both sides to neutralize H<sup>+</sup>.</p></div>
+    <div class="s"><b>Voltaic cell</b><p>An Ox (anode −, oxidation, e⁻ leave) / Red Cat (cathode +, reduction, e⁻ enter). Salt bridge: anions → anode, cations → cathode. Notation: anode | ‖ | cathode.</p></div>
+    <div class="s"><b>Standard potentials</b><p>SHE = 0.00 V. E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub>. Never multiply E° by coefficients. Positive E° ⇒ spontaneous. Higher E° = stronger oxidizer.</p></div>
+    <div class="s"><b>Energy &amp; equilibrium</b><p>ΔG° = −nFE°; E° = (0.0592/n) log K at 25 °C. F = 96 485 C/mol e⁻. E &gt; 0 ⇔ ΔG &lt; 0 ⇔ K &gt; 1.</p></div>
+    <div class="s"><b>Nernst</b><p>E = E° − (0.0592/n) log Q. Voltage falls as products build; E = 0 at Q = K. Concentration cells run on Δ[ion] alone.</p></div>
+    <div class="s"><b>Batteries &amp; fuel cells</b><p>Primary (alkaline), secondary (lead–acid 2.0 V, NiMH 1.2 V, Li-ion 3.7 V), fuel cell (H<sub>2</sub>/O<sub>2</sub>, 1.23 V theory). Charging = electrolysis.</p></div>
+    <div class="s"><b>Faraday's law</b><p>Q = It; mol e⁻ = Q/F; mol product = mol e⁻ ÷ (e⁻ per ion); mass = mol × M. Electrolytic cell: anode +, cathode −.</p></div>
+    <div class="s"><b>Corrosion</b><p>Anode: Fe → Fe<sup>2+</sup>; cathode: O<sub>2</sub> + 2H<sub>2</sub>O + 4e⁻ → 4OH<sup>−</sup> (E°<sub>cell</sub> ≈ 0.84 V). Worse with Cl<sup>−</sup>, acid, dissimilar metals, O<sub>2</sub> gradients. Prevent: coatings, galvanizing, sacrificial anodes, impressed current, passivation, inhibitors, design.</p></div>
+  </div>
+  <h3>Key equations</h3>
+  <span class="eq">E°<sub>cell</sub> = E°<sub>cat</sub> − E°<sub>an</sub> &nbsp;·&nbsp; ΔG° = −nFE° &nbsp;·&nbsp; E° = (0.0592/n) log K &nbsp;·&nbsp; E = E° − (0.0592/n) log Q &nbsp;·&nbsp; Q = It &nbsp;·&nbsp; n<sub>e</sub> = Q/F</span>
+  <h3>Key terms</h3>
+  <div class="goal"><span>oxidation</span><span>reduction</span><span>oxidizing agent</span><span>reducing agent</span><span>half-reaction</span><span>voltaic (galvanic) cell</span><span>anode</span><span>cathode</span><span>salt bridge</span><span>cell notation</span><span>cell potential (EMF)</span><span>standard hydrogen electrode</span><span>standard reduction potential</span><span>Faraday's constant</span><span>Gibbs free energy</span><span>Nernst equation</span><span>reaction quotient</span><span>concentration cell</span><span>primary / secondary battery</span><span>fuel cell</span><span>electrolytic cell</span><span>Faraday's law</span><span>corrosion</span><span>galvanic corrosion</span><span>cathodic protection</span><span>sacrificial anode</span><span>passivation</span></div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="ch" id="quiz">
+  <h2><span class="num">✓</span>Self-Assessment Quiz</h2>
+  <p class="lead">Ten items covering the chapter. Answer all, then press <b>Check answers</b>. For your own review; not recorded.</p>
+  <div class="quiz" id="quizbox">
+    <div class="q" data-a="c"><p>1. In Zn + 2 Ag<sup>+</sup> → Zn<sup>2+</sup> + 2 Ag, the reducing agent is</p><label><input type="radio" name="q1" value="a"> Ag<sup>+</sup></label><label><input type="radio" name="q1" value="b"> Ag</label><label><input type="radio" name="q1" value="c"> Zn</label><label><input type="radio" name="q1" value="d"> Zn<sup>2+</sup></label></div>
+    <div class="q" data-a="b"><p>2. When MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 e⁻ → Mn<sup>2+</sup> + 4 H<sub>2</sub>O is combined with Fe<sup>2+</sup> → Fe<sup>3+</sup> + e⁻, the coefficient of Fe<sup>2+</sup> in the balanced equation is</p><label><input type="radio" name="q2" value="a"> 1</label><label><input type="radio" name="q2" value="b"> 5</label><label><input type="radio" name="q2" value="c"> 8</label><label><input type="radio" name="q2" value="d"> 2</label></div>
+    <div class="q" data-a="d"><p>3. In a voltaic cell, which statement is correct?</p><label><input type="radio" name="q3" value="a"> Reduction occurs at the anode</label><label><input type="radio" name="q3" value="b"> Electrons flow through the salt bridge</label><label><input type="radio" name="q3" value="c"> The cathode loses mass if it is a metal</label><label><input type="radio" name="q3" value="d"> Cations in the salt bridge migrate toward the cathode</label></div>
+    <div class="q" data-a="a"><p>4. Using E°(Cu<sup>2+</sup>/Cu) = +0.34 V and E°(Ni<sup>2+</sup>/Ni) = −0.25 V, E°<sub>cell</sub> for Ni + Cu<sup>2+</sup> → Ni<sup>2+</sup> + Cu is</p><label><input type="radio" name="q4" value="a"> +0.59 V</label><label><input type="radio" name="q4" value="b"> +0.09 V</label><label><input type="radio" name="q4" value="c"> −0.59 V</label><label><input type="radio" name="q4" value="d"> +1.18 V</label></div>
+    <div class="q" data-a="c"><p>5. Doubling all coefficients of a cell reaction</p><label><input type="radio" name="q5" value="a"> doubles E°<sub>cell</sub></label><label><input type="radio" name="q5" value="b"> halves E°<sub>cell</sub></label><label><input type="radio" name="q5" value="c"> leaves E°<sub>cell</sub> unchanged but doubles ΔG°</label><label><input type="radio" name="q5" value="d"> leaves both E°<sub>cell</sub> and ΔG° unchanged</label></div>
+    <div class="q" data-a="b"><p>6. A cell has E°<sub>cell</sub> = +0.30 V and n = 2. ΔG° is approximately</p><label><input type="radio" name="q6" value="a"> +58 kJ</label><label><input type="radio" name="q6" value="b"> −58 kJ</label><label><input type="radio" name="q6" value="c"> −29 kJ</label><label><input type="radio" name="q6" value="d"> −0.60 kJ</label></div>
+    <div class="q" data-a="d"><p>7. For Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu, which change <em>increases</em> E<sub>cell</sub> above 1.10 V?</p><label><input type="radio" name="q7" value="a"> Increasing [Zn<sup>2+</sup>]</label><label><input type="radio" name="q7" value="b"> Using a larger zinc electrode</label><label><input type="radio" name="q7" value="c"> Decreasing [Cu<sup>2+</sup>]</label><label><input type="radio" name="q7" value="d"> Increasing [Cu<sup>2+</sup>]</label></div>
+    <div class="q" data-a="a"><p>8. Which is a secondary (rechargeable) cell?</p><label><input type="radio" name="q8" value="a"> Lead–acid</label><label><input type="radio" name="q8" value="b"> Alkaline Zn/MnO<sub>2</sub></label><label><input type="radio" name="q8" value="c"> Hydrogen fuel cell</label><label><input type="radio" name="q8" value="d"> Zinc–carbon dry cell</label></div>
+    <div class="q" data-a="c"><p>9. A current of 2.00 A flows for 1930 s through a Ag<sup>+</sup> solution (F = 96 485 C/mol). The mass of silver deposited (M = 107.9) is about</p><label><input type="radio" name="q9" value="a"> 2.16 g</label><label><input type="radio" name="q9" value="b"> 1.08 g</label><label><input type="radio" name="q9" value="c"> 4.32 g</label><label><input type="radio" name="q9" value="d"> 8.63 g</label></div>
+    <div class="q" data-a="b"><p>10. Galvanizing protects steel even where the zinc is scratched because</p><label><input type="radio" name="q10" value="a"> zinc oxide is a perfect barrier</label><label><input type="radio" name="q10" value="b"> zinc has a lower reduction potential than iron, so it is oxidized preferentially and supplies electrons to the steel</label><label><input type="radio" name="q10" value="c"> zinc has a higher reduction potential than iron</label><label><input type="radio" name="q10" value="d"> zinc neutralizes acids in rainwater</label></div>
+  </div>
+  <button class="btn" onclick="gradeQuiz()">Check answers</button> <button class="btn ghost" onclick="resetQuiz()">Reset</button><span id="score"></span>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section class="ch" id="refs">
+  <h2><span class="num">§</span>References and Further Reading</h2>
+  <ul>
+    <li>Chang, R., &amp; Goldsby, K. A. (2016). <em>Chemistry</em> (12th ed.). McGraw-Hill. — Ch. 19, Electrochemistry.</li>
+    <li>Silberberg, M. S., &amp; Amateis, P. (2021). <em>Chemistry: The Molecular Nature of Matter and Change</em> (9th ed.). McGraw-Hill. — Ch. 21, Electrochemistry: Chemical Change and Electrical Work.</li>
+    <li>Brown, L., &amp; Holme, T. (2012). <em>Chemistry for Engineering Students</em> (2nd ed.). Cengage. — Ch. 13, Electrochemistry.</li>
+    <li>Brown, T. L., et al. (2012). <em>Chemistry: The Central Science</em> (12th ed.). Pearson. — Ch. 20, Electrochemistry.</li>
+    <li>Callister, W. D., &amp; Rethwisch, D. G. (2010). <em>Materials Science and Engineering</em> (8th ed.). Wiley. — Ch. 17, Corrosion and Degradation of Materials.</li>
+    <li>Chemistry LibreTexts — Electrochemistry; Galvanic Cells; the Nernst Equation; Corrosion.</li>
+  </ul>
+  <div class="chnav">
+    <a href="chapter-01.html">← Chapter 1 · Foundations</a>
+    <a href="chapter-02-exercises.html">✍️ Chapter 2 Exercises</a>
+    <a class="next" href="chapter-03.html">Next: Chapter 3 · Nuclear Chemistry →</a>
+  </div>
+</section>
+</main>
+
+<footer><b>CHEM01 · Chemistry for Engineers</b> — Chapter 2: Electrochemistry: Redox, Cells, and Corrosion. Department of Chemistry and Physics (CHEMAPHY), Rizal Technological University. Enhanced by Dr. Ryan Manuel D. Guido, August 2026.</footer>
+<button class="backtop" id="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+  const progress=document.getElementById('progress'), backtop=document.getElementById('backtop');
+  const links=[...document.querySelectorAll('nav.top a:not(.home)')], sections=[...document.querySelectorAll('main section')];
+  function update(){
+    const h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    progress.style.width=(max?100*h.scrollTop/max:0)+'%';
+    backtop.classList.toggle('show',h.scrollTop>500);
+    let current=sections[0]?.id;
+    for(const s of sections){ if(s.getBoundingClientRect().top<=90) current=s.id; }
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
+  }
+  addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
+  function gradeQuiz(){
+    let score=0; const qs=[...document.querySelectorAll('#quizbox .q')];
+    qs.forEach(q=>{ const sel=q.querySelector('input:checked'); q.classList.remove('right','wrong');
+      if(sel && sel.value===q.dataset.a){score++; q.classList.add('right');} else {q.classList.add('wrong');} });
+    document.getElementById('score').textContent=`Score: ${score} / ${qs.length}` + (score===qs.length?' — excellent!':score>=7?' — good, review the ones marked red.':' — re-read the sections for the red items and try again.');
+  }
+  function resetQuiz(){ document.querySelectorAll('#quizbox input').forEach(i=>i.checked=false); document.querySelectorAll('#quizbox .q').forEach(q=>q.classList.remove('right','wrong')); document.getElementById('score').textContent=''; }
+</script>
+</body>
+</html>

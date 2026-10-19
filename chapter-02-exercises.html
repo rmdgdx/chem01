@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CHEM01 Chapter 2 Exercises — 30-item higher-order-thinking multiple-choice test on redox, balancing, voltaic cells, standard potentials, free energy, the Nernst equation, batteries, electrolysis, and corrosion, with answers and explanations.">
+<title>Chapter 2 Exercises · Electrochemistry · CHEM01</title>
+<style>
+:root{
+  --blue:#040084; --blue-2:#0A1FA8; --blue-3:#1B3BC9; --blue-ink:#030066; --blue-soft:#E4E8FA; --blue-pale:#F1F3FC;
+  --orange:#FD6600; --orange-2:#FF8A3D; --orange-ink:#8C3600; --orange-soft:#FFEBDD; --orange-grad:linear-gradient(135deg,#FF8A3D,#FD6600);
+  --ok:#1f7a46; --ok-bg:#e2f4ea; --no:#b23140; --no-bg:#fde7e9;
+  --ink:#141a33; --ink-soft:#555b73; --line:#DDE1F0; --bg:#F7F8FD; --card:#fff;
+  --shadow:0 1px 2px rgba(4,0,132,.06),0 10px 30px rgba(4,0,132,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:70px;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+a{color:var(--blue-3);}
+.progress{position:fixed;z-index:100;top:0;left:0;width:0;height:4px;background:var(--orange-grad);box-shadow:0 0 10px rgba(253,102,0,.5);}
+header.hero{position:relative;overflow:hidden;color:#fff;padding:52px 34px 54px;border-radius:0 0 30px 30px;
+  background:radial-gradient(circle at 92% 6%,rgba(253,102,0,.55) 0,transparent 42%),radial-gradient(circle at 4% 96%,rgba(255,138,61,.28) 0,transparent 40%),linear-gradient(135deg,#030066 0%,#040084 48%,#1B3BC9 100%);}
+header.hero::after{content:"02";position:absolute;right:-10px;bottom:-70px;font-size:clamp(8rem,20vw,16rem);font-weight:900;line-height:1;letter-spacing:-.08em;color:rgba(255,255,255,.06);pointer-events:none;}
+.hero .inner{position:relative;max-width:1080px;margin:0 auto;}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem;font-weight:700;margin-bottom:14px;}
+.crumbs a{color:#FFD9BF;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;}
+.crumbs a:hover{background:rgba(255,255,255,.2);}
+.eyebrow{display:inline-block;color:#FFD9BF;font-weight:800;font-size:.74rem;letter-spacing:1.3px;text-transform:uppercase;}
+.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.08;margin:10px 0 10px;letter-spacing:-1px;font-weight:850;}
+.hero h1 em{font-style:normal;color:var(--orange-2);}
+.hero p{max-width:72ch;color:#DDE3FB;font-size:1.05rem;margin:0 0 18px;}
+.hchips{display:flex;flex-wrap:wrap;gap:9px;}
+.hchips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-size:.8rem;font-weight:700;}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(4,0,132,.97);border-bottom:2px solid var(--orange);box-shadow:0 8px 22px rgba(4,0,132,.2);}
+nav.top .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 12px;}
+nav.top .in::-webkit-scrollbar{display:none;}
+nav.top a{flex:0 0 auto;color:#DDE3FB;text-decoration:none;padding:14px 11px;font-size:.76rem;font-weight:700;border-bottom:3px solid transparent;white-space:nowrap;}
+nav.top a:hover,nav.top a.active{color:var(--orange-2);border-bottom-color:var(--orange);}
+nav.top a.home{color:#FFD9BF;border-right:1px solid rgba(255,255,255,.18);margin-right:4px;}
+main{max-width:1080px;margin:30px auto 80px;padding:0 20px;}
+section.ch{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:18px;box-shadow:var(--shadow);padding:clamp(22px,4vw,40px);margin:0 0 28px;}
+section.ch.accent{border-top-color:var(--orange);}
+h2{color:var(--blue);font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.15;margin:0 0 6px;letter-spacing:-.4px;display:flex;gap:12px;align-items:baseline;}
+h2 .num{font-size:.8em;color:var(--orange);font-weight:900;}
+h3{color:var(--blue-2);font-size:1.15rem;margin:26px 0 8px;}
+h4{color:var(--blue);margin:16px 0 6px;font-size:1rem;}
+p{margin:8px 0 12px;}
+.lead{font-size:1.05rem;color:#3a4160;}
+.goal{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px;}
+.goal span{background:var(--blue-soft);color:var(--blue-ink);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.panel{background:var(--blue-pale);border:1px solid #C9CFEC;border-radius:14px;padding:16px 18px;}
+.panel h4{margin-top:0;}
+.callout{margin:16px 0;padding:14px 18px;border-left:5px solid var(--orange);background:var(--orange-soft);border-radius:0 12px 12px 0;}
+.callout.blue{border-color:var(--blue-3);background:var(--blue-pale);}
+.callout .label{display:block;color:var(--blue);font-weight:900;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;}
+.callout.eng .label{color:var(--orange-ink);}
+.keyterm{font-weight:800;color:var(--blue-ink);}
+.eq{display:block;text-align:center;margin:12px auto;padding:12px 16px;background:var(--blue-pale);border:1px solid #C9CFEC;border-radius:12px;font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.12rem;color:var(--blue-ink);overflow-x:auto;}
+sub,sup{line-height:0;}
+code{padding:2px 6px;border-radius:5px;background:var(--blue-soft);color:var(--blue-ink);font:.88em Consolas,"Courier New",monospace;}
+figure{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;box-shadow:var(--shadow);}
+figure svg{width:100%;height:auto;display:block;}
+figcaption{font-size:.84rem;color:var(--ink-soft);margin-top:8px;line-height:1.5;}
+figcaption b{color:var(--blue);}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;}
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:12px 0;font-size:.9rem;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+th{background:var(--blue);color:#fff;padding:10px 12px;text-align:left;line-height:1.3;}
+td{padding:9px 12px;vertical-align:top;border-top:1px solid var(--line);border-right:1px solid var(--line);background:#fff;}
+td:last-child,th:last-child{border-right:0;}
+tbody tr:nth-child(even) td{background:#F6F7FD;}
+td.c,th.c{text-align:center;}
+tr.hl td{background:var(--orange-soft)!important;font-weight:700;}
+.we{margin:18px 0;border:1px solid #C9CFEC;border-radius:14px;overflow:hidden;background:#fff;}
+.we .head{background:var(--blue);color:#fff;padding:10px 16px;font-weight:800;font-size:.9rem;display:flex;gap:10px;align-items:center;}
+.we .head .tag{background:var(--orange);color:#fff;font-size:.66rem;letter-spacing:.1em;padding:3px 8px;border-radius:999px;}
+.we .body{padding:14px 18px;}
+.gresa{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0;}
+.gresa div{padding:8px 12px;border-bottom:1px solid var(--line);}
+.gresa div:nth-child(odd){background:var(--blue-soft);color:var(--blue-ink);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;}
+.gresa div:nth-last-child(-n+2){border-bottom:0;}
+.ans{background:var(--orange-soft);color:var(--orange-ink);font-weight:800;padding:2px 8px;border-radius:6px;}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0;}
+.steps li{counter-increment:s;position:relative;margin:8px 0;padding:10px 14px 10px 48px;border:1px solid var(--line);border-radius:10px;background:#fff;}
+.steps li::before{content:counter(s);position:absolute;left:11px;top:10px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:.8rem;}
+ul.checks{list-style:none;padding:0;margin:8px 0;}
+.checks li{position:relative;padding:5px 0 5px 28px;}
+.checks li::before{content:"✓";position:absolute;left:0;top:6px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:var(--blue);color:#FFD9BF;font-size:.68rem;font-weight:900;}
+details.check{margin:12px 0;border:1px solid #FFC69C;border-radius:12px;background:#FFF8F3;}
+details.check summary{cursor:pointer;padding:12px 16px 12px 50px;font-weight:800;color:var(--orange-ink);list-style:none;position:relative;}
+details.check summary::-webkit-details-marker{display:none;}
+details.check summary::before{content:"?";position:absolute;left:16px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:.8rem;}
+details.check[open] summary::before{content:"✓";background:var(--ok);}
+details.check .a{padding:0 16px 14px 50px;color:#3a4160;}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#fff;}
+.quiz .q p{margin:0 0 8px;font-weight:700;}
+.quiz label{display:block;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:.95rem;}
+.quiz label:hover{background:var(--blue-pale);}
+.quiz .q.right{border-color:#9fd4b6;background:#f3fbf6;}
+.quiz .q.wrong{border-color:#e6a9b1;background:#fff5f6;}
+.btn{display:inline-block;border:0;border-radius:11px;background:var(--orange-grad);color:#fff;font-weight:800;padding:11px 20px;cursor:pointer;font-size:.92rem;box-shadow:0 8px 22px rgba(253,102,0,.3);}
+.btn.ghost{background:var(--blue-soft);color:var(--blue-ink);box-shadow:none;}
+#score{font-weight:800;color:var(--blue);margin-left:12px;}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;}
+.sum .s{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:linear-gradient(160deg,#fff,#F6F7FD);border-top:4px solid var(--orange);}
+.sum .s b{display:block;color:var(--blue);margin-bottom:4px;}
+.sum .s p{margin:0;font-size:.88rem;}
+.chnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;}
+.chnav a{text-decoration:none;font-weight:800;padding:12px 18px;border-radius:12px;background:var(--blue-soft);color:var(--blue-ink);}
+.chnav a.next{background:var(--orange-grad);color:#fff;}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--ink-soft);font-size:.84rem;}
+.backtop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border:0;border-radius:50%;background:var(--orange);color:#fff;font-size:1.2rem;font-weight:900;box-shadow:0 10px 24px rgba(4,0,132,.25);cursor:pointer;opacity:0;transform:translateY(10px);transition:.25s;}
+.backtop.show{opacity:1;transform:none;}
+@media(max-width:820px){.twocol{grid-template-columns:1fr;} .gresa{grid-template-columns:1fr;} .gresa div:nth-child(odd){border-bottom:0;padding-bottom:2px;}}
+@media print{.progress,nav.top,.backtop,.btn{display:none!important;} body{background:#fff;font-size:11pt;} section.ch{box-shadow:none;break-inside:auto;} figure,.we,.panel,.callout{break-inside:avoid;} details.check .a{display:block;}}
+
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;}
+.tag{font-size:.64rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+.tag.analyze{background:#E4E8FA;color:var(--blue-ink);border:1px solid #C9CFEC;}
+.tag.evaluate{background:#FFEBDD;color:var(--orange-ink);border:1px solid #FFC69C;}
+.tag.pts{background:#fff;color:var(--ink-soft);border:1px solid var(--line);}
+.q{margin:14px 0;border:1px solid #C9CFEC;border-radius:14px;background:#fff;box-shadow:var(--shadow);overflow:hidden;}
+.q .head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--blue-pale);border-bottom:1px solid #C9CFEC;padding:9px 16px;}
+.q .head .n{font-weight:900;color:var(--blue);}
+.q .head .topic{font-weight:700;color:var(--blue-ink);flex:1;font-size:.9rem;}
+.q .stem{padding:14px 18px 6px;}
+.q .stem p{margin:0 0 8px;}
+.data{display:inline-block;background:var(--blue-soft);color:var(--blue-ink);padding:2px 8px;border-radius:6px;font-size:.9em;margin:2px 2px 2px 0;}
+.opts{padding:0 18px 8px;display:grid;gap:6px;}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff;}
+.opts label:hover{background:var(--blue-pale);}
+.opts input{margin-top:5px;accent-color:var(--orange);}
+.opts b{color:var(--blue);min-width:18px;}
+.q.right{border-color:#9fd4b6;} .q.right .head{background:#e2f4ea;}
+.q.wrong{border-color:#e6a9b1;} .q.wrong .head{background:#fde7e9;}
+.q.wrong .opts label.correct{border-color:#9fd4b6;background:#f3fbf6;}
+.q.wrong .opts label.chosen{border-color:#e6a9b1;background:#fff5f6;}
+details.rev{margin:0 18px 16px;border:1px solid #FFC69C;border-radius:12px;background:#FFF8F3;}
+details.rev summary{cursor:pointer;padding:11px 16px 11px 48px;font-weight:800;color:var(--orange-ink);list-style:none;position:relative;}
+details.rev summary::-webkit-details-marker{display:none;}
+details.rev summary::before{content:"▸";position:absolute;left:16px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:.8rem;}
+details.rev[open] summary::before{content:"▾";background:var(--ok);}
+details.rev .a{padding:12px 18px 16px;color:#2f3650;border-top:1px dashed #FFC69C;}
+details.rev .a p{margin:6px 0 10px;}
+.final{display:inline-block;background:var(--orange-soft);color:var(--orange-ink);font-weight:800;padding:3px 10px;border-radius:8px;margin:4px 0;}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hero"><div class="inner">
+  <div class="crumbs"><a href="index.html">⌂ Course Home</a><a href="CHEM01_syllabus.html">📄 Syllabus</a><a href="chapter-02.html">📖 Chapter 2 Lecture</a></div>
+  <span class="eyebrow">CHEM01 · Chemistry for Engineers · Unit 2 · Weeks 4–5</span>
+  <h1>Chapter 2 Exercises · <em>30-Item HOTS Test</em></h1>
+  <p>Thirty multiple-choice items on electrochemistry: redox and the half-reaction method; voltaic cells and standard potentials; free energy, the Nernst equation, batteries, fuel cells, and electrolysis; and corrosion. Each item asks you to apply, analyze, or evaluate — none can be answered by recall alone. Choose an answer first, then open the dropdown to check it and read why.</p>
+  <div class="hchips"><span>🧠 Apply · Analyze · Evaluate</span><span>✍️ 30 items · 4 topic blocks</span><span>🔽 Answer + explanation per item</span><span>📊 Optional self-score</span></div>
+</div></header>
+
+<nav class="top" aria-label="Test sections"><div class="in">
+  <a href="index.html" class="home">⌂ Home</a>
+  <a href="#how">Directions</a><a href="#t1">I · Redox &amp; Balancing</a><a href="#t2">II · Cells &amp; E°</a><a href="#t3">III · Energy, Nernst, Batteries</a><a href="#t4">IV · Corrosion</a><a href="#score-box">Score</a>
+</div></nav>
+
+<main>
+<section class="ch accent" id="how">
+  <h2><span class="num">§</span>Directions</h2>
+  <ul class="checks">
+    <li>Each item has exactly <b>one</b> best answer. Read all four options — several are designed to be "almost right".</li>
+    <li>Mark your answer <b>before</b> opening the dropdown. The explanation says why the correct option is right <em>and</em> why the tempting ones are wrong.</li>
+    <li>Standard reduction potentials (V) you may need: Li⁺/Li −3.04 · Mg²⁺/Mg −2.37 · Al³⁺/Al −1.66 · Zn²⁺/Zn −0.76 · Fe²⁺/Fe −0.44 · Ni²⁺/Ni −0.25 · Pb²⁺/Pb −0.13 · H⁺/H₂ 0.00 · Cu²⁺/Cu +0.34 · O₂/OH⁻ +0.40 · Fe³⁺/Fe²⁺ +0.77 · Ag⁺/Ag +0.80 · O₂/H₂O (acid) +1.23 · Cl₂/Cl⁻ +1.36. F = 96 485 C/mol. At 25 °C, 0.0592 V/n per decade.</li>
+    <li>Press <b>Check my answers</b> at the end for a score. For self-review only; not recorded.</li>
+  </ul>
+  <div class="btnrow"><button class="btn ghost" onclick="toggleAll(true)">Open all explanations</button><button class="btn ghost" onclick="toggleAll(false)">Close all</button><button class="btn" onclick="window.print()">Print / PDF</button></div>
+</section>
+
+<section class="ch" id="t1">
+  <h2><span class="num">I</span>Redox and the Half-Reaction Method <span class="tag pts">Items 1–8</span></h2>
+  <div class="q" data-a="C"><div class="head"><span class="n">1.</span><span class="topic">Spotting redox from the equation</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>Which of these reactions is <b>not</b> a redox reaction?</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q1" value="A"><b>A.</b><span>2 Al + 3 Cl<sub>2</sub> → 2 AlCl<sub>3</sub></span></label>
+      <label data-v="B"><input type="radio" name="q1" value="B"><b>B.</b><span>Fe<sub>2</sub>O<sub>3</sub> + 3 CO → 2 Fe + 3 CO<sub>2</sub></span></label>
+      <label data-v="C"><input type="radio" name="q1" value="C"><b>C.</b><span>Ca(OH)<sub>2</sub> + 2 HCl → CaCl<sub>2</sub> + 2 H<sub>2</sub>O</span></label>
+      <label data-v="D"><input type="radio" name="q1" value="D"><b>D.</b><span>Zn + 2 HCl → ZnCl<sub>2</sub> + H<sub>2</sub></span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: C</span></p><p>In C every oxidation number is unchanged: Ca +2, O −2, H +1, Cl −1 on both sides — it is an acid–base neutralization. A has free elements (Al, Cl<sub>2</sub>) on one side only, a sure sign of redox; B changes Fe (+3 → 0) and C in CO (+2 → +4); D changes Zn (0 → +2) and H (+1 → 0). Rule: a free element appearing on only one side always means electrons moved.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">2.</span><span class="topic">Agents, not just species</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>In the thermite-type reaction 3 MnO<sub>2</sub> + 4 Al → 3 Mn + 2 Al<sub>2</sub>O<sub>3</sub>, the <b>oxidizing agent</b> is</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q2" value="A"><b>A.</b><span>Al, because it is oxidized</span></label>
+      <label data-v="B"><input type="radio" name="q2" value="B"><b>B.</b><span>MnO<sub>2</sub>, because it accepts electrons and is reduced</span></label>
+      <label data-v="C"><input type="radio" name="q2" value="C"><b>C.</b><span>Mn, because it is produced</span></label>
+      <label data-v="D"><input type="radio" name="q2" value="D"><b>D.</b><span>Al<sub>2</sub>O<sub>3</sub>, because it contains oxygen</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>The oxidizing agent is the substance that takes electrons — the one that is <em>reduced</em>. Mn goes +4 → 0, so MnO<sub>2</sub> is reduced and is the oxidizing agent. Al goes 0 → +3 (oxidized) and is the reducing agent. Students often pick A because aluminum "does the reacting", but the agent label is the opposite of what happens to the species itself. Products (C, D) are never agents.</p></div></details>
+  </div>
+  <div class="q" data-a="C"><div class="head"><span class="n">3.</span><span class="topic">Electron bookkeeping</span><span class="tag analyze">Apply</span></div>
+    <div class="stem"><p>When Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> is reduced to Cr<sup>3+</sup> in acid, how many electrons are gained per <b>dichromate ion</b>?</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q3" value="A"><b>A.</b><span>1</span></label>
+      <label data-v="B"><input type="radio" name="q3" value="B"><b>B.</b><span>3</span></label>
+      <label data-v="C"><input type="radio" name="q3" value="C"><b>C.</b><span>6</span></label>
+      <label data-v="D"><input type="radio" name="q3" value="D"><b>D.</b><span>2</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: C</span></p><p>Cr in Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>: 2Cr + 7(−2) = −2 → Cr = +6. Each Cr falls from +6 to +3, gaining 3 e⁻, and there are two Cr per ion: 2 × 3 = 6 e⁻. Option B is the per-atom count — a common slip when the formula contains more than one atom of the element.</p></div></details>
+  </div>
+  <div class="q" data-a="A"><div class="head"><span class="n">4.</span><span class="topic">Half-reaction in acid</span><span class="tag analyze">Apply</span></div>
+    <div class="stem"><p>The correctly balanced reduction half-reaction for nitrate to nitric oxide in acidic solution is</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q4" value="A"><b>A.</b><span>NO<sub>3</sub><sup>−</sup> + 4 H<sup>+</sup> + 3 e⁻ → NO + 2 H<sub>2</sub>O</span></label>
+      <label data-v="B"><input type="radio" name="q4" value="B"><b>B.</b><span>NO<sub>3</sub><sup>−</sup> + 2 H<sup>+</sup> + e⁻ → NO + H<sub>2</sub>O</span></label>
+      <label data-v="C"><input type="radio" name="q4" value="C"><b>C.</b><span>NO<sub>3</sub><sup>−</sup> + 4 H<sup>+</sup> → NO + 2 H<sub>2</sub>O + 3 e⁻</span></label>
+      <label data-v="D"><input type="radio" name="q4" value="D"><b>D.</b><span>NO<sub>3</sub><sup>−</sup> + 3 e⁻ → NO + 2 O<sup>2−</sup></span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: A</span></p><p>O: 3 on the left, 1 in NO → add 2 H<sub>2</sub>O on the right. H: 4 on the right → add 4 H<sup>+</sup> on the left. Charge: left −1 + 4 = +3, right 0 → add 3 e⁻ to the left. That is also consistent with N going +5 → +2 (3 e⁻ gained). Option C puts the electrons on the wrong side (it would be an oxidation); B is not balanced for O; D uses free oxide ions, which do not exist in aqueous solution.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">5.</span><span class="topic">Basic-solution conversion</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>A student balances MnO<sub>4</sub><sup>−</sup> → MnO<sub>2</sub> in <em>acid</em> as MnO<sub>4</sub><sup>−</sup> + 4 H<sup>+</sup> + 3 e⁻ → MnO<sub>2</sub> + 2 H<sub>2</sub>O, then is told the solution is <em>basic</em>. The correct basic form is</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q5" value="A"><b>A.</b><span>MnO<sub>4</sub><sup>−</sup> + 4 OH<sup>−</sup> + 3 e⁻ → MnO<sub>2</sub> + 2 H<sub>2</sub>O</span></label>
+      <label data-v="B"><input type="radio" name="q5" value="B"><b>B.</b><span>MnO<sub>4</sub><sup>−</sup> + 2 H<sub>2</sub>O + 3 e⁻ → MnO<sub>2</sub> + 4 OH<sup>−</sup></span></label>
+      <label data-v="C"><input type="radio" name="q5" value="C"><b>C.</b><span>MnO<sub>4</sub><sup>−</sup> + 3 e⁻ → MnO<sub>2</sub> + 2 OH<sup>−</sup></span></label>
+      <label data-v="D"><input type="radio" name="q5" value="D"><b>D.</b><span>MnO<sub>4</sub><sup>−</sup> + 4 H<sub>2</sub>O + 3 e⁻ → MnO<sub>2</sub> + 4 OH<sup>−</sup></span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>Add 4 OH<sup>−</sup> to <em>both</em> sides: the 4 H<sup>+</sup> + 4 OH<sup>−</sup> on the left become 4 H<sub>2</sub>O. Now the left has 4 H<sub>2</sub>O and the right has 2 H<sub>2</sub>O + 4 OH<sup>−</sup>; cancel 2 H<sub>2</sub>O from each side → option B. Check charge: left −1 − 3 = −4; right −4 ✓. Option A simply swapped H<sup>+</sup> for OH<sup>−</sup>, which breaks the charge balance (−8 vs 0).</p></div></details>
+  </div>
+  <div class="q" data-a="C"><div class="head"><span class="n">6.</span><span class="topic">Combining half-reactions</span><span class="tag analyze">Apply</span></div>
+    <div class="stem"><p>Combining Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14 H<sup>+</sup> + 6 e⁻ → 2 Cr<sup>3+</sup> + 7 H<sub>2</sub>O with Sn<sup>2+</sup> → Sn<sup>4+</sup> + 2 e⁻ gives a balanced equation in which the coefficient of Sn<sup>2+</sup> is</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q6" value="A"><b>A.</b><span>2</span></label>
+      <label data-v="B"><input type="radio" name="q6" value="B"><b>B.</b><span>6</span></label>
+      <label data-v="C"><input type="radio" name="q6" value="C"><b>C.</b><span>3</span></label>
+      <label data-v="D"><input type="radio" name="q6" value="D"><b>D.</b><span>1</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: C</span></p><p>The reduction needs 6 e⁻; the oxidation supplies 2 e⁻ per Sn<sup>2+</sup>. Multiply the tin half by 3 so that 6 e⁻ cancel: Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14 H<sup>+</sup> + 3 Sn<sup>2+</sup> → 2 Cr<sup>3+</sup> + 3 Sn<sup>4+</sup> + 7 H<sub>2</sub>O. Option B confuses the electron count with the coefficient.</p></div></details>
+  </div>
+  <div class="q" data-a="C"><div class="head"><span class="n">7.</span><span class="topic">Disproportionation</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>In 2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub> (the decomposition that makes stored peroxide lose strength), the oxygen of H<sub>2</sub>O<sub>2</sub> is</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q7" value="A"><b>A.</b><span>only oxidized</span></label>
+      <label data-v="B"><input type="radio" name="q7" value="B"><b>B.</b><span>only reduced</span></label>
+      <label data-v="C"><input type="radio" name="q7" value="C"><b>C.</b><span>both oxidized and reduced</span></label>
+      <label data-v="D"><input type="radio" name="q7" value="D"><b>D.</b><span>unchanged, because oxygen is always −2</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: C</span></p><p>In peroxide, O is −1 (the exception to the −2 rule). It goes to −2 in H<sub>2</sub>O (reduced) <em>and</em> to 0 in O<sub>2</sub> (oxidized). A reaction in which the same element is both oxidized and reduced is a disproportionation. Option D applies the general rule to the one compound class where it fails.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">8.</span><span class="topic">Evaluating a balanced equation</span><span class="tag evaluate">Evaluate</span></div>
+    <div class="stem"><p>A classmate presents: Cu + 2 NO<sub>3</sub><sup>−</sup> + 2 H<sup>+</sup> → Cu<sup>2+</sup> + 2 NO<sub>2</sub> + H<sub>2</sub>O. Atoms are balanced. What is wrong?</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q8" value="A"><b>A.</b><span>Nothing — atom balance is the only requirement</span></label>
+      <label data-v="B"><input type="radio" name="q8" value="B"><b>B.</b><span>Charge is not balanced: left −2 + 2 = 0, right +2; the correct equation has 4 H<sup>+</sup> and 2 H<sub>2</sub>O</span></label>
+      <label data-v="C"><input type="radio" name="q8" value="C"><b>C.</b><span>Copper cannot be oxidized by nitrate</span></label>
+      <label data-v="D"><input type="radio" name="q8" value="D"><b>D.</b><span>NO<sub>2</sub> should be NO</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>A redox equation must conserve <em>charge</em> as well as atoms. Left: 0 + 2(−1) + 2(+1) = 0; right: +2. Rebalancing with half-reactions gives Cu + 2 NO<sub>3</sub><sup>−</sup> + 4 H<sup>+</sup> → Cu<sup>2+</sup> + 2 NO<sub>2</sub> + 2 H<sub>2</sub>O, charge +2 on both sides. Checking charge is the final step the classmate skipped; it is also how you catch an electron count that is off.</p></div></details>
+  </div>
+</section>
+<section class="ch" id="t2">
+  <h2><span class="num">II</span>Voltaic Cells and Standard Potentials <span class="tag pts">Items 9–16</span></h2>
+  <div class="q" data-a="C"><div class="head"><span class="n">9.</span><span class="topic">Reading a cell</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>A cell Ni(s) | Ni<sup>2+</sup>(aq) ‖ Ag<sup>+</sup>(aq) | Ag(s) runs. Which statement is correct?</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q9" value="A"><b>A.</b><span>The nickel electrode gains mass</span></label>
+      <label data-v="B"><input type="radio" name="q9" value="B"><b>B.</b><span>Electrons flow from Ag to Ni through the wire</span></label>
+      <label data-v="C"><input type="radio" name="q9" value="C"><b>C.</b><span>Nitrate ions in the salt bridge move toward the nickel half-cell</span></label>
+      <label data-v="D"><input type="radio" name="q9" value="D"><b>D.</b><span>Silver is oxidized</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: C</span></p><p>By convention the anode is written on the left: Ni is oxidized (loses mass), Ag<sup>+</sup> is reduced (silver electrode gains mass), and electrons flow Ni → Ag. As Ni<sup>2+</sup> accumulates in the anode compartment, anions (NO<sub>3</sub><sup>−</sup>) from the salt bridge migrate <em>toward the anode</em> to keep it neutral — option C. Each of the other options reverses one of these facts.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">10.</span><span class="topic">Computing E° correctly</span><span class="tag analyze">Apply</span></div>
+    <div class="stem"><p>Using the table, E°<sub>cell</sub> for 2 Al + 3 Cu<sup>2+</sup> → 2 Al<sup>3+</sup> + 3 Cu is</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q10" value="A"><b>A.</b><span>+1.32 V</span></label>
+      <label data-v="B"><input type="radio" name="q10" value="B"><b>B.</b><span>+2.00 V</span></label>
+      <label data-v="C"><input type="radio" name="q10" value="C"><b>C.</b><span>+4.34 V (3 × 0.34 + 2 × 1.66)</span></label>
+      <label data-v="D"><input type="radio" name="q10" value="D"><b>D.</b><span>−2.00 V</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub> = 0.34 − (−1.66) = +2.00 V. Potentials are intensive: the coefficients 2 and 3 are never multiplied in (option C). Option A subtracts in the wrong order with a sign error; D is the reverse reaction.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">11.</span><span class="topic">Why intensive matters</span><span class="tag evaluate">Evaluate</span></div>
+    <div class="stem"><p>A student argues: "A D-cell is much bigger than an AAA cell, so it must have a higher voltage." Evaluate.</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q11" value="A"><b>A.</b><span>Correct — more reactant gives more volts</span></label>
+      <label data-v="B"><input type="radio" name="q11" value="B"><b>B.</b><span>Incorrect — both are alkaline Zn/MnO<sub>2</sub> cells at 1.5 V; size changes capacity (A·h), not potential</span></label>
+      <label data-v="C"><input type="radio" name="q11" value="C"><b>C.</b><span>Correct — the D-cell has more electrodes in series</span></label>
+      <label data-v="D"><input type="radio" name="q11" value="D"><b>D.</b><span>Incorrect — the D-cell has lower voltage because current must travel farther</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>Cell potential depends on the identity of the half-reactions and the concentrations, not on the amount of material. A D-cell and an AAA cell use the same chemistry and both read 1.5 V; the D-cell simply holds more reactant and can deliver more total charge for longer. Voltage adds only when cells are placed in <em>series</em> (C describes a 9-V battery, not a D-cell).</p></div></details>
+  </div>
+  <div class="q" data-a="C"><div class="head"><span class="n">12.</span><span class="topic">Predicting spontaneity</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>Which metal will <b>not</b> dissolve in 1 M HCl (non-oxidizing acid)?</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q12" value="A"><b>A.</b><span>Zn</span></label>
+      <label data-v="B"><input type="radio" name="q12" value="B"><b>B.</b><span>Ni</span></label>
+      <label data-v="C"><input type="radio" name="q12" value="C"><b>C.</b><span>Cu</span></label>
+      <label data-v="D"><input type="radio" name="q12" value="D"><b>D.</b><span>Mg</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: C</span></p><p>In HCl the only available oxidizer is H<sup>+</sup> (E° = 0.00 V). A metal dissolves if its E° is <em>below</em> zero, so that E°<sub>cell</sub> = 0 − E°(metal) is positive: Zn (−0.76), Ni (−0.25), Mg (−2.37) all dissolve. Copper (+0.34) gives E°<sub>cell</sub> = −0.34 V: non-spontaneous. Copper needs an oxidizing acid such as HNO<sub>3</sub> (NO<sub>3</sub><sup>−</sup>/NO, +0.96 V).</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">13.</span><span class="topic">Choosing an oxidizing agent</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>An engineer needs a reagent that oxidizes Fe<sup>2+</sup> to Fe<sup>3+</sup> (E° = +0.77 V) but does <b>not</b> oxidize Cl<sup>−</sup> to Cl<sub>2</sub> (E° = +1.36 V), to avoid releasing chlorine gas. Which oxidizer qualifies?</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q13" value="A"><b>A.</b><span>MnO<sub>4</sub><sup>−</sup>/Mn<sup>2+</sup> (+1.51 V)</span></label>
+      <label data-v="B"><input type="radio" name="q13" value="B"><b>B.</b><span>O<sub>2</sub>/H<sub>2</sub>O in acid (+1.23 V)</span></label>
+      <label data-v="C"><input type="radio" name="q13" value="C"><b>C.</b><span>Cl<sub>2</sub> itself</span></label>
+      <label data-v="D"><input type="radio" name="q13" value="D"><b>D.</b><span>F<sub>2</sub> (+2.87 V)</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>An oxidizer oxidizes any couple whose E° is <em>lower</em> than its own. To take electrons from Fe<sup>2+</sup> but leave Cl<sup>−</sup> alone, its E° must lie between +0.77 and +1.36 V. O<sub>2</sub> at +1.23 V qualifies (aeration is in fact how iron is removed from groundwater). Permanganate and fluorine exceed 1.36 V and would make Cl<sub>2</sub>; Cl<sub>2</sub> itself is the thing to avoid.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">14.</span><span class="topic">Ranking reducing agents</span><span class="tag analyze">Apply</span></div>
+    <div class="stem"><p>Ranked from strongest to weakest reducing agent, the metals are</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q14" value="A"><b>A.</b><span>Cu &gt; Fe &gt; Zn &gt; Mg</span></label>
+      <label data-v="B"><input type="radio" name="q14" value="B"><b>B.</b><span>Mg &gt; Zn &gt; Fe &gt; Cu</span></label>
+      <label data-v="C"><input type="radio" name="q14" value="C"><b>C.</b><span>Zn &gt; Mg &gt; Cu &gt; Fe</span></label>
+      <label data-v="D"><input type="radio" name="q14" value="D"><b>D.</b><span>Fe &gt; Cu &gt; Mg &gt; Zn</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>A strong reducing agent is a metal that gives up electrons easily — the <em>reduced</em> form of a couple with a very negative E°. Mg (−2.37) &lt; Zn (−0.76) &lt; Fe (−0.44) &lt; Cu (+0.34), so the order of reducing strength is Mg &gt; Zn &gt; Fe &gt; Cu. Option A is the order of the <em>ions</em> as oxidizing agents — the reverse question.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">15.</span><span class="topic">Salt-bridge failure</span><span class="tag evaluate">Evaluate</span></div>
+    <div class="stem"><p>A working Zn–Cu cell reads 1.10 V. The salt bridge is removed; the voltmeter immediately drops to ~0 V even though both electrodes and solutions are untouched. The best explanation is</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q15" value="A"><b>A.</b><span>the wire has broken</span></label>
+      <label data-v="B"><input type="radio" name="q15" value="B"><b>B.</b><span>without ion flow, the anode solution becomes positive and the cathode solution negative within microseconds, opposing further electron flow</span></label>
+      <label data-v="C"><input type="radio" name="q15" value="C"><b>C.</b><span>the zinc electrode has been used up</span></label>
+      <label data-v="D"><input type="radio" name="q15" value="D"><b>D.</b><span>the copper ions have all been reduced</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>Every electron that leaves the Zn half-cell leaves behind a Zn<sup>2+</sup>; every electron arriving at the Cu half-cell removes a Cu<sup>2+</sup>. Without a path for ions to compensate, charge separation builds up almost instantly and its field cancels the cell's driving force. The salt bridge's job is to complete the circuit <em>ionically</em>. Nothing has been consumed (C, D), and the wire is intact (A).</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">16.</span><span class="topic">Inert electrodes</span><span class="tag analyze">Apply</span></div>
+    <div class="stem"><p>The cell Pt(s) | Fe<sup>2+</sup>, Fe<sup>3+</sup> ‖ Ag<sup>+</sup> | Ag(s) uses platinum on the left because</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q16" value="A"><b>A.</b><span>platinum is oxidized to Pt<sup>2+</sup></span></label>
+      <label data-v="B"><input type="radio" name="q16" value="B"><b>B.</b><span>both members of the Fe<sup>3+</sup>/Fe<sup>2+</sup> couple are dissolved ions, so an inert conductor is needed to carry electrons</span></label>
+      <label data-v="C"><input type="radio" name="q16" value="C"><b>C.</b><span>platinum lowers the cell potential to a safe value</span></label>
+      <label data-v="D"><input type="radio" name="q16" value="D"><b>D.</b><span>iron metal would react with silver</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>The anode reaction Fe<sup>2+</sup> → Fe<sup>3+</sup> + e⁻ involves no solid, so there is nothing to connect a wire to. Platinum (or graphite) provides a surface where electrons can leave the solution without itself taking part. It does not react (A) or change the voltage (C). E°<sub>cell</sub> = 0.80 − 0.77 = +0.03 V — a small but real cell.</p></div></details>
+  </div>
+</section>
+<section class="ch" id="t3">
+  <h2><span class="num">III</span>Free Energy, Nernst, Batteries, and Electrolysis <span class="tag pts">Items 17–23</span></h2>
+  <div class="q" data-a="B"><div class="head"><span class="n">17.</span><span class="topic">From E° to ΔG°</span><span class="tag analyze">Apply</span></div>
+    <div class="stem"><p>A cell reaction has E°<sub>cell</sub> = +0.50 V and transfers 2 mol of electrons. ΔG° is approximately</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q17" value="A"><b>A.</b><span>−48 kJ</span></label>
+      <label data-v="B"><input type="radio" name="q17" value="B"><b>B.</b><span>−96 kJ</span></label>
+      <label data-v="C"><input type="radio" name="q17" value="C"><b>C.</b><span>+96 kJ</span></label>
+      <label data-v="D"><input type="radio" name="q17" value="D"><b>D.</b><span>−0.50 kJ</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>ΔG° = −nFE° = −(2)(96 485 C/mol)(0.50 J/C) = −9.6 × 10<sup>4</sup> J = −96 kJ. Negative because a positive E° means the reaction is spontaneous. Option A forgot n = 2; C has the wrong sign; D forgot F entirely.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">18.</span><span class="topic">Coefficients and energy</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>Writing the Daniell reaction as 2 Zn + 2 Cu<sup>2+</sup> → 2 Zn<sup>2+</sup> + 2 Cu instead of with coefficients of 1</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q18" value="A"><b>A.</b><span>doubles E° and doubles ΔG°</span></label>
+      <label data-v="B"><input type="radio" name="q18" value="B"><b>B.</b><span>leaves E° at 1.10 V but doubles ΔG° to −424 kJ</span></label>
+      <label data-v="C"><input type="radio" name="q18" value="C"><b>C.</b><span>halves E° and leaves ΔG° unchanged</span></label>
+      <label data-v="D"><input type="radio" name="q18" value="D"><b>D.</b><span>changes neither E° nor ΔG°</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>E° is intensive (per electron), so it stays 1.10 V. ΔG° is extensive and scales with the amount of reaction: n becomes 4, so ΔG° = −(4)(96 485)(1.10) = −424 kJ for the doubled equation. The equation E° = (0.0592/n) log K stays consistent because K also becomes K², and log K² = 2 log K cancels the doubled n.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">19.</span><span class="topic">Equilibrium from potential</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>A cell with n = 1 has E°<sub>cell</sub> = −0.18 V. Which statement about its equilibrium constant is correct?</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q19" value="A"><b>A.</b><span>K &gt; 1, so products are favored</span></label>
+      <label data-v="B"><input type="radio" name="q19" value="B"><b>B.</b><span>K ≈ 10<sup>−3</sup>, so reactants are strongly favored</span></label>
+      <label data-v="C"><input type="radio" name="q19" value="C"><b>C.</b><span>K = 0, so the reaction cannot occur at all</span></label>
+      <label data-v="D"><input type="radio" name="q19" value="D"><b>D.</b><span>K cannot be found without ΔH°</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>log K = nE°/0.0592 = (1)(−0.18)/0.0592 = −3.0 → K ≈ 1 × 10<sup>−3</sup>. A negative E° means K &lt; 1 (reactants favored), but the reaction still occurs to a small extent — K is small, not zero (C). ΔH° is not needed; E° already encodes ΔG° (D).</p></div></details>
+  </div>
+  <div class="q" data-a="C"><div class="head"><span class="n">20.</span><span class="topic">Nernst direction</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>For Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu, a technician dilutes the <em>copper</em> solution from 1.0 M to 0.0010 M while keeping [Zn<sup>2+</sup>] = 1.0 M. The new E<sub>cell</sub> is</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q20" value="A"><b>A.</b><span>1.10 V — concentration does not affect voltage</span></label>
+      <label data-v="B"><input type="radio" name="q20" value="B"><b>B.</b><span>1.19 V</span></label>
+      <label data-v="C"><input type="radio" name="q20" value="C"><b>C.</b><span>1.01 V</span></label>
+      <label data-v="D"><input type="radio" name="q20" value="D"><b>D.</b><span>0.00 V</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: C</span></p><p>Q = [Zn<sup>2+</sup>]/[Cu<sup>2+</sup>] = 1.0/0.0010 = 1000; log Q = 3. E = 1.10 − (0.0592/2)(3) = 1.10 − 0.089 = 1.01 V. Removing a <em>reactant</em> (Cu<sup>2+</sup>) weakens the driving force, so E falls. Option B would be the result of diluting the Zn<sup>2+</sup> (a product) instead — the direction test is the whole point of the item.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">21.</span><span class="topic">Concentration cell</span><span class="tag evaluate">Evaluate</span></div>
+    <div class="stem"><p>Two copper electrodes are placed in 0.10 M and 1.0 M CuSO<sub>4</sub> and connected. A student predicts "zero volts, because both half-cells are copper." Evaluate.</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q21" value="A"><b>A.</b><span>Correct — identical electrodes always give E = 0</span></label>
+      <label data-v="B"><input type="radio" name="q21" value="B"><b>B.</b><span>Incorrect — E° is zero, but the Nernst term gives E = (0.0592/2) log(1.0/0.10) ≈ +0.030 V; copper dissolves in the dilute side and plates in the concentrated side</span></label>
+      <label data-v="C"><input type="radio" name="q21" value="C"><b>C.</b><span>Incorrect — E = 0.34 V, the standard potential of copper</span></label>
+      <label data-v="D"><input type="radio" name="q21" value="D"><b>D.</b><span>Correct — but only until the salt bridge is connected</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>E° is zero because the two half-reactions are identical, but E depends on Q. The system lowers its free energy by evening out the concentrations: the dilute compartment acts as the anode (Cu → Cu<sup>2+</sup>, raising its concentration) and the concentrated one as the cathode. E = 0 − (0.0592/2) log(0.10/1.0) = +0.030 V. This is the mechanism behind crevice and under-deposit corrosion.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">22.</span><span class="topic">Battery classification</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>Which statement correctly distinguishes a fuel cell from a rechargeable battery?</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q22" value="A"><b>A.</b><span>A fuel cell has a higher voltage per cell</span></label>
+      <label data-v="B"><input type="radio" name="q22" value="B"><b>B.</b><span>A fuel cell's reactants are supplied continuously from outside, so it never needs recharging while fuel flows; a rechargeable battery stores its reactants internally and must be reversed by electrolysis</span></label>
+      <label data-v="C"><input type="radio" name="q22" value="C"><b>C.</b><span>A fuel cell is not an electrochemical cell</span></label>
+      <label data-v="D"><input type="radio" name="q22" value="D"><b>D.</b><span>A rechargeable battery cannot be a voltaic cell</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>Both are voltaic cells when delivering power. The difference is where the reactants live: a PEM fuel cell is fed H<sub>2</sub> and O<sub>2</sub> from tanks and air, so refuelling replaces recharging. A secondary battery contains a fixed charge of reactants and becomes an electrolytic cell when an external supply forces the reaction backward. Fuel-cell voltage (~0.7 V operating) is actually <em>lower</em> than Li-ion (3.7 V), so A is wrong.</p></div></details>
+  </div>
+  <div class="q" data-a="C"><div class="head"><span class="n">23.</span><span class="topic">Faraday's law in reverse</span><span class="tag analyze">Apply</span></div>
+    <div class="stem"><p>How long must a 10.0-A current flow to deposit 0.100 mol of chromium from Cr<sup>3+</sup> solution?</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q23" value="A"><b>A.</b><span>965 s</span></label>
+      <label data-v="B"><input type="radio" name="q23" value="B"><b>B.</b><span>1930 s</span></label>
+      <label data-v="C"><input type="radio" name="q23" value="C"><b>C.</b><span>2895 s</span></label>
+      <label data-v="D"><input type="radio" name="q23" value="D"><b>D.</b><span>9650 s</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: C</span></p><p>Cr<sup>3+</sup> + 3 e⁻ → Cr, so 0.100 mol Cr needs 0.300 mol e⁻ = 0.300 × 96 485 = 2.89 × 10<sup>4</sup> C. t = Q/I = 28 946/10.0 = 2895 s (≈ 48 min). Option A assumed 1 e⁻ per ion, B assumed 2 — the electron count per ion is the step most often missed.</p></div></details>
+  </div>
+</section>
+<section class="ch" id="t4">
+  <h2><span class="num">IV</span>Corrosion and Its Prevention <span class="tag pts">Items 24–30</span></h2>
+  <div class="q" data-a="B"><div class="head"><span class="n">24.</span><span class="topic">The cathode reaction in rust</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>In the rusting of iron under neutral water, the cathode half-reaction is</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q24" value="A"><b>A.</b><span>Fe → Fe<sup>2+</sup> + 2 e⁻</span></label>
+      <label data-v="B"><input type="radio" name="q24" value="B"><b>B.</b><span>O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e⁻ → 4 OH<sup>−</sup></span></label>
+      <label data-v="C"><input type="radio" name="q24" value="C"><b>C.</b><span>2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 e⁻</span></label>
+      <label data-v="D"><input type="radio" name="q24" value="D"><b>D.</b><span>Fe<sup>2+</sup> → Fe<sup>3+</sup> + e⁻</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>Reduction occurs at the cathode. In neutral or basic water the available oxidizer is dissolved O<sub>2</sub>, reduced to hydroxide (E° = +0.40 V). Option A is the <em>anode</em> reaction; C is water being oxidized (an anode reaction in electrolysis); D is a later step in rust formation, not the cathode process. The overall cell, 0.40 − (−0.44) = +0.84 V, is comfortably spontaneous.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">25.</span><span class="topic">Where the pit forms</span><span class="tag evaluate">Evaluate</span></div>
+    <div class="stem"><p>A steel plate kept under a drop of water corrodes most severely at the <em>center</em> of the drop, not the edges. The best explanation is</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q25" value="A"><b>A.</b><span>the center is wetter</span></label>
+      <label data-v="B"><input type="radio" name="q25" value="B"><b>B.</b><span>oxygen dissolves more readily at the thin edges, making them cathodes; the oxygen-starved center becomes the anode and dissolves</span></label>
+      <label data-v="C"><input type="radio" name="q25" value="C"><b>C.</b><span>the edges dry out and cannot react</span></label>
+      <label data-v="D"><input type="radio" name="q25" value="D"><b>D.</b><span>iron ions concentrate at the edges</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>This is a differential-aeration (oxygen concentration) cell. Where O<sub>2</sub> is plentiful the surface supports the cathode reaction; where it is scarce the surface must act as the anode. The anode is where metal is lost, so the pit forms in the low-oxygen center — and under gaskets, deposits, and in crevices by the same logic. Rust itself precipitates between the two zones where Fe<sup>2+</sup> meets OH<sup>−</sup>.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">26.</span><span class="topic">Galvanic couple</span><span class="tag analyze">Apply</span></div>
+    <div class="stem"><p>A copper pipe is joined directly to a galvanized (zinc-coated) steel pipe in a wet wall. The first component to corrode is</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q26" value="A"><b>A.</b><span>the copper pipe</span></label>
+      <label data-v="B"><input type="radio" name="q26" value="B"><b>B.</b><span>the zinc coating</span></label>
+      <label data-v="C"><input type="radio" name="q26" value="C"><b>C.</b><span>the steel beneath the zinc, before the zinc</span></label>
+      <label data-v="D"><input type="radio" name="q26" value="D"><b>D.</b><span>neither — they are both metals</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>Of the metals in contact, the one with the lowest E° becomes the anode: Zn (−0.76) &lt; Fe (−0.44) &lt; Cu (+0.34). The zinc goes first. Only after it is consumed does the steel (still below copper) begin to rust. Plumbing codes require a dielectric union between copper and galvanized steel for exactly this reason.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">27.</span><span class="topic">Why galvanizing beats tin plating</span><span class="tag evaluate">Evaluate</span></div>
+    <div class="stem"><p>Both galvanized steel (Zn coat) and tin plate (Sn coat, E° = −0.14 V) keep water off steel. When each coating is scratched, galvanized steel stays protected while tin plate rusts <em>faster</em> than bare steel. Why?</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q27" value="A"><b>A.</b><span>Tin is a poor barrier</span></label>
+      <label data-v="B"><input type="radio" name="q27" value="B"><b>B.</b><span>Zinc (−0.76) is below iron and sacrifices itself; tin (−0.14) is above iron, so at a scratch the exposed steel becomes the anode for a large tin cathode</span></label>
+      <label data-v="C"><input type="radio" name="q27" value="C"><b>C.</b><span>Zinc is thicker</span></label>
+      <label data-v="D"><input type="radio" name="q27" value="D"><b>D.</b><span>Tin reacts with water to form acid</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>A coating that is more active than iron acts as a sacrificial anode wherever the steel is exposed. A coating that is more noble than iron does the opposite: it becomes a large cathode and drives rapid, concentrated attack on the small exposed area of steel (small anode, large cathode — the worst geometry). Tin plate is fine for sealed cans but dangerous once breached.</p></div></details>
+  </div>
+  <div class="q" data-a="D"><div class="head"><span class="n">28.</span><span class="topic">Choosing a sacrificial anode</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>For cathodic protection of a steel tank, which metal would <b>not</b> work as a sacrificial anode?</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q28" value="A"><b>A.</b><span>Magnesium</span></label>
+      <label data-v="B"><input type="radio" name="q28" value="B"><b>B.</b><span>Zinc</span></label>
+      <label data-v="C"><input type="radio" name="q28" value="C"><b>C.</b><span>Aluminum</span></label>
+      <label data-v="D"><input type="radio" name="q28" value="D"><b>D.</b><span>Nickel</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: D</span></p><p>A sacrificial anode must be <em>below</em> iron on the potential ladder so that it, not the steel, is oxidized. Mg (−2.37), Zn (−0.76), and Al (−1.66) qualify. Nickel (−0.25) is <em>above</em> iron (−0.44): connected to the tank, nickel would become the cathode and the steel tank would corrode faster.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">29.</span><span class="topic">Impressed-current logic</span><span class="tag analyze">Analyze</span></div>
+    <div class="stem"><p>In an impressed-current cathodic protection system for a pipeline, the pipeline is connected to the</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q29" value="A"><b>A.</b><span>positive terminal of the rectifier, so that it becomes the anode</span></label>
+      <label data-v="B"><input type="radio" name="q29" value="B"><b>B.</b><span>negative terminal of the rectifier, so that it is forced to be the cathode and cannot be oxidized</span></label>
+      <label data-v="C"><input type="radio" name="q29" value="C"><b>C.</b><span>salt bridge</span></label>
+      <label data-v="D"><input type="radio" name="q29" value="D"><b>D.</b><span>inert anode directly</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>Protection means making the structure the cathode — the place where reduction, not metal dissolution, occurs. The rectifier's negative terminal supplies electrons to the pipeline, holding it at a potential where Fe → Fe<sup>2+</sup> cannot proceed. The positive terminal goes to a buried inert (graphite or mixed-metal-oxide) anode, where the oxidation (usually of water or chloride) is dumped. Option A would accelerate corrosion.</p></div></details>
+  </div>
+  <div class="q" data-a="B"><div class="head"><span class="n">30.</span><span class="topic">Chloride and concrete</span><span class="tag evaluate">Evaluate</span></div>
+    <div class="stem"><p>A coastal reinforced-concrete pier shows cracks and rust stains after 15 years, while an identical inland pier is sound. The most complete explanation is</p></div>
+    <div class="opts">
+      <label data-v="A"><input type="radio" name="q30" value="A"><b>A.</b><span>sea air is more humid</span></label>
+      <label data-v="B"><input type="radio" name="q30" value="B"><b>B.</b><span>chloride ions penetrate the concrete, destroy the passive film on the rebar, raise the electrolyte conductivity, and the rust formed occupies several times the steel's volume, cracking the concrete from inside</span></label>
+      <label data-v="C"><input type="radio" name="q30" value="C"><b>C.</b><span>salt makes concrete dissolve</span></label>
+      <label data-v="D"><input type="radio" name="q30" value="D"><b>D.</b><span>waves physically erode the pier</span></label>
+    </div>
+    <details class="rev"><summary>Reveal answer and explanation</summary><div class="a"><p><span class="final">Correct answer: B</span></p><p>Rebar in sound concrete is protected by a passive oxide film in the alkaline pore water. Cl<sup>−</sup> breaks that film locally (pitting) and makes the pore water a better electrolyte, so corrosion cells run freely. Fe<sub>2</sub>O<sub>3</sub>·xH<sub>2</sub>O is 2–6 times bulkier than the steel it replaces, generating tensile stress that spalls the cover. Humidity alone (A) does not explain the chloride-specific damage; B links every observed symptom to the electrochemistry.</p></div></details>
+  </div>
+</section>
+
+<section class="ch accent" id="score-box">
+  <h2><span class="num">§</span>Check Your Score</h2>
+  <p class="lead">Answer all thirty items, then press the button. Items are marked green (correct) or red (incorrect, with the correct option outlined) so you know which explanations to study.</p>
+  <div class="btnrow"><button class="btn" onclick="gradeAll()">Check my answers</button><button class="btn ghost" onclick="resetAll()">Reset</button><span id="score"></span></div>
+  <div class="tw"><table>
+    <thead><tr><th>Score</th><th>Interpretation</th><th>Suggested next step</th></tr></thead>
+    <tbody>
+      <tr><td><b>27–30</b></td><td>Mastery of electrochemistry fundamentals</td><td>Ready for the Preliminary Examination (Week 6) and Chapter 3</td></tr>
+      <tr><td><b>21–26</b></td><td>Solid, with a few specific gaps</td><td>Re-read the lecture sections for the items you missed; redo those items after a day</td></tr>
+      <tr><td><b>15–20</b></td><td>Concepts partly formed</td><td>Rework the lecture's worked examples 2.2–2.7 by hand; bring questions to consultation (Tue 3–6 PM, Thu 4–6 PM)</td></tr>
+      <tr><td><b>&lt; 15</b></td><td>Foundations need rebuilding</td><td>Start from §2.1 and the Chapter 1 oxidation-number rules, then retake this test</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout blue"><span class="label">Topic map</span>Items 1–8 · redox identification, agents, electron counting, half-reaction method in acid and base (§2.1–2.2). Items 9–16 · cell anatomy and notation, E°<sub>cell</sub>, spontaneity, ranking agents, salt bridge, inert electrodes (§2.3–2.4). Items 17–23 · ΔG°, K, Nernst equation, concentration cells, batteries vs fuel cells, Faraday's law (§2.5–2.8). Items 24–30 · rust mechanism, differential aeration, galvanic couples, coatings, sacrificial anodes, impressed current, chloride attack (§2.9).</div>
+  <div class="chnav">
+    <a href="chapter-02.html">← Chapter 2 Lecture</a>
+    <a href="index.html">⌂ Course Home</a>
+    <a class="next" href="chapter-03.html">Next: Chapter 3 · Nuclear Chemistry →</a>
+  </div>
+</section>
+</main>
+
+<footer><b>CHEM01 · Chemistry for Engineers</b> — Chapter 2 Exercises: 30-Item HOTS Test. Department of Chemistry and Physics (CHEMAPHY), Rizal Technological University. Enhanced by Dr. Ryan Manuel D. Guido, August 2026.</footer>
+<button class="backtop" id="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+  const progress=document.getElementById('progress'), backtop=document.getElementById('backtop');
+  const links=[...document.querySelectorAll('nav.top a:not(.home)')], sections=[...document.querySelectorAll('main section')];
+  function update(){
+    const h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    progress.style.width=(max?100*h.scrollTop/max:0)+'%';
+    backtop.classList.toggle('show',h.scrollTop>500);
+    let current=sections[0]?.id;
+    for(const s of sections){ if(s.getBoundingClientRect().top<=90) current=s.id; }
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
+  }
+  addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
+  function toggleAll(open){ document.querySelectorAll('details.rev').forEach(d=>d.open=open); }
+  function gradeAll(){
+    const qs=[...document.querySelectorAll('.q')]; let score=0, answered=0;
+    qs.forEach(q=>{ q.classList.remove('right','wrong'); q.querySelectorAll('label').forEach(l=>l.classList.remove('correct','chosen'));
+      const sel=q.querySelector('input:checked'); if(sel) answered++;
+      if(sel && sel.value===q.dataset.a){ score++; q.classList.add('right'); }
+      else { q.classList.add('wrong'); q.querySelector('label[data-v="'+q.dataset.a+'"]').classList.add('correct'); if(sel) sel.closest('label').classList.add('chosen'); } });
+    const el=document.getElementById('score');
+    el.textContent=`Score: ${score} / ${qs.length}` + (answered<qs.length?` (${qs.length-answered} unanswered)`:'') + (score>=27?' — mastery':score>=21?' — solid':score>=15?' — review needed':' — rebuild foundations');
+  }
+  function resetAll(){ document.querySelectorAll('.q input').forEach(i=>i.checked=false); document.querySelectorAll('.q').forEach(q=>{q.classList.remove('right','wrong'); q.querySelectorAll('label').forEach(l=>l.classList.remove('correct','chosen'));}); document.getElementById('score').textContent=''; }
+</script>
+</body>
+</html>
