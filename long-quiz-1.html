@@ -167,7 +167,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--ink-soft);
 
 <script>
 /* ===== SETUP: paste your Formspree form ID here (the part after /f/ in your form's endpoint) ===== */
-const FORMSPREE_ID = "https://formspree.io/f/xnpvpnvj";
+const FORMSPREE_ID = "xnpvpnvj";
 /* ================================================================================================= */
 const QUIZ_TITLE = "CHEM01 Long Quiz 1";
 const STORE = "chem01_longquiz1_v1";
@@ -282,7 +282,7 @@ btn.onclick = async ()=>{
   QUESTIONS.forEach((q,i)=>payload['Q'+String(i+1).padStart(2,'0')] = state.ans[i]||'(blank)');
   btn.disabled = true; btn.textContent = 'Sending…'; say('Sending your answers…');
   try {
-    const r = await fetch('https://formspree.io/f/'+FORMSPREE_ID, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) });
+    const r = await fetch('https://formspree.io/f/'+FORMSPREE_ID.trim().replace(/^.*\/f\//,'').replace(/\/+$/,''), { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) });
     if(r.ok){
       state.submitted = now.toISOString(); store.set(state); lockQuiz();
       say(`✅ Submitted! Your instructor has received your answers (${QUESTIONS.length-blanks} of ${QUESTIONS.length} answered). You may close this page.`, 'ok');
