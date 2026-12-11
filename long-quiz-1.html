@@ -267,7 +267,7 @@ btn.onclick = async ()=>{
   const info = state.info;
   if(!info.name || !info.sn || !info.sec || !info.email){ say('Please complete your name, student number, section, and email at the top.', 'err'); document.getElementById('info').scrollIntoView({behavior:'smooth'}); return; }
   if(!/^\S+@\S+\.\S+$/.test(info.email)){ say('Please enter a valid email address.', 'err'); return; }
-  if(FORMSPREE_ID === 'YOUR_FORM_ID'){ say('This quiz is not connected yet: the instructor still needs to add the Formspree form ID.', 'err'); return; }
+  if(FORMSPREE_ID === 'xnpvpnvj'){ say('This quiz is not connected yet: the instructor still needs to add the Formspree form ID.', 'err'); return; }
   const blanks = QUESTIONS.length - Object.keys(state.ans).length;
   if(blanks>0 && btn.dataset.confirm!=='1'){ btn.dataset.confirm='1'; btn.textContent='Submit anyway'; say(`You still have <b>${blanks}</b> blank item(s). Press <b>Submit anyway</b> to send as is, or answer them first.`, 'warn'); return; }
   const now = new Date(), mins = Math.round((now - new Date(state.started))/60000);
